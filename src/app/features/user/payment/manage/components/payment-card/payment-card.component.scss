@@ -1,0 +1,23 @@
+.payment-method {
+    display: flex;
+    justify-content: space-between;
+
+    .method-container {
+        display: flex;
+        width: 60%;
+        gap: var(--gap-sm);
+        align-items: center;
+    }
+
+    .action-container {
+        display: flex;
+        width: 40%;
+        justify-content: flex-end;
+        align-items: center;
+
+        span {
+            text-decoration: underline;
+            cursor: pointer;
+        }
+    }
+}

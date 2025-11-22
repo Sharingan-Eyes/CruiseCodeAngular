@@ -1,0 +1,103 @@
+<div class="agent-container">
+    <h1>Company Agents</h1>
+    <ng-container
+        *ngIf="{
+            isPrimaryAgent: isPrimaryAgent$ | async,
+            agentEmail: agentEmail$ | async
+        } as config"
+    >
+        <div class="action-row">
+            <div class="btn" (click)="toggleDisplayIsActiveAgents()">
+                <p-inputSwitch
+                    [ngModel]="displayIsActiveAgents === false"
+                ></p-inputSwitch
+                ><span class="body">View Inactive</span>
+            </div>
+            <ng-container *ngIf="config.isPrimaryAgent">
+                <button
+                    pButton
+                    class="add-new-btn body"
+                    (click)="openAddAgentModal()"
+                >
+                    Add New
+                    <img
+                        src="/assets/icons/ic_plus_blue.svg"
+                        alt="Profile Picture"
+                    />
+                </button>
+            </ng-container>
+        </div>
+        <p-divider></p-divider>
+        <div class="table">
+            <p-table
+                #agentsTable
+                styleClass="p-datatable-gridlines"
+                [value]="(agents$ | async) || []"
+                [rows]="20"
+                [rowsPerPageOptions]="[20, 50, 100]"
+                [paginator]="true"
+                [showCurrentPageReport]="true"
+                currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+            >
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th colspan="2">Agent Name</th>
+                        <th colspan="2">Email Address</th>
+                        <ng-container *ngIf="config.isPrimaryAgent">
+                            <th alignFrozen="right" pFrozenColumn>Action</th>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+
+                <ng-template pTemplate="body" let-agent>
+                    <tr>
+                        <td colspan="2">{{ agent.name }}</td>
+                        <td colspan="2">{{ agent.email }}</td>
+                        <ng-container *ngIf="config.isPrimaryAgent">
+                            <td alignFrozen="right" pFrozenColumn>
+                                <ng-container
+                                    *ngIf="
+                                        displayIsActiveAgents;
+                                        else reactivateButton
+                                    "
+                                >
+                                    <button
+                                        (click)="removeAgent(agent.id)"
+                                        pButton
+                                        class="remove-btn"
+                                        [disabled]="
+                                            agent.email.toLowerCase() ===
+                                            config.agentEmail
+                                        "
+                                    >
+                                        <i class="pi pi-trash"></i>
+                                        <span class="action-btn-text"
+                                            >Remove</span
+                                        >
+                                    </button>
+                                </ng-container>
+                                <ng-template #reactivateButton>
+                                    <button
+                                        (click)="reactivateAgent(agent.id)"
+                                        pButton
+                                        class="reactivate-btn"
+                                    >
+                                        <i class="pi pi-history"></i>
+                                        <span class="action-btn-text"
+                                            >Reactivate</span
+                                        >
+                                    </button>
+                                </ng-template>
+                            </td>
+                        </ng-container>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="12">No Agents found.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </ng-container>
+</div>

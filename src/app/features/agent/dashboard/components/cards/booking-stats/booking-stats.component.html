@@ -1,0 +1,411 @@
+<div class="card">
+    <div class="card-header">
+        <img
+            src="/assets/icons/ic_agent_dashboard_booking_stats.svg"
+            alt="Booking Stats Icon"
+        />
+        <h2>Booking Stats</h2>
+    </div>
+    <ng-container *ngIf="bookingStats">
+        <div class="card-body booking-card-padding">
+            <div class="card secondary-card average-booking-card">
+                <p class="gray-600 margin-y-0">Average Booking Window</p>
+                <h4 class="margin-y-0 gray-700">
+                    {{ bookingStats.avgBookingWindow }} Days
+                </h4>
+            </div>
+
+            <div class="top-3-wrapper">
+                <div class="card secondary-card order-1">
+                    <div class="card-body">
+                        <p class="gray-600">Top 3 Best Selling Cruise Lines</p>
+                        <ng-container
+                            *ngIf="
+                                bookingStats &&
+                                    (bookingStats.bestSellingCruiseLine !=
+                                        null ||
+                                        bookingStats.secondBestSellingCruiseLine !=
+                                            null ||
+                                        bookingStats.thirdBestSellingCruiseLine !=
+                                            null);
+                                else noBookingStats
+                            "
+                        >
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.bestSellingCruiseLine != null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div class="stats-icon1">
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_1st.svg"
+                                        />
+                                    </div>
+
+                                    <div class="top-3-col">
+                                        <h4>
+                                            {{
+                                                bookingStats.bestSellingCruiseLine
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.bestSellingCruiseLineTotal !=
+                                                        null;
+                                                    else noBestSellingCruiseLineTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.bestSellingCruiseLineTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noBestSellingCruiseLineTotal
+                                            >
+                                                <ng-container *ngIf="!loading">
+                                                    No Data
+                                                </ng-container>
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.secondBestSellingCruiseLine !=
+                                    null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div class="stats-icon1">
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_2nd.svg"
+                                        />
+                                    </div>
+                                    <div class="top-3-col">
+                                        <h4>
+                                            {{
+                                                bookingStats.secondBestSellingCruiseLine
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.secondBestSellingCruiseLineTotal !=
+                                                        null;
+                                                    else noSecondBestSellingCruiseLineTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.secondBestSellingCruiseLineTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noSecondBestSellingCruiseLineTotal
+                                            >
+                                                <ng-container *ngIf="!loading">
+                                                    No Data
+                                                </ng-container>
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.thirdBestSellingCruiseLine !=
+                                    null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div class="stats-icon2">
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_3rd.svg"
+                                        />
+                                    </div>
+                                    <div class="top-3-col">
+                                        <h4>
+                                            {{
+                                                bookingStats.thirdBestSellingCruiseLine
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.thirdBestSellingCruiseLineTotal !=
+                                                        null;
+                                                    else noThirdBestSellingCruiseLineTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.thirdBestSellingCruiseLineTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noThirdBestSellingCruiseLineTotal
+                                            >
+                                                No Data
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-container>
+                        <ng-template #noBookingStats>
+                            <!-- we don't want to display an empty state if we're still waiting on the API -->
+                            <ng-container *ngIf="!loading">
+                                <!-- empty state goes here -->
+                                <span class="h4">No Data</span>
+                            </ng-container>
+                        </ng-template>
+                    </div>
+                </div>
+                <div class="card secondary-card order-3">
+                    <div class="card-body">
+                        <p class="stats-header">Most Passengers Booked:</p>
+
+                        <h4>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.mostPassengersBookedTourName !==
+                                        null;
+                                    else noMostPassengersBookedTourName
+                                "
+                            >
+                                {{ bookingStats.mostPassengersBookedTourName }}
+                            </ng-container>
+                            <ng-template #noMostPassengersBookedTourName>
+                                <ng-container *ngIf="!loading">
+                                    No Data
+                                </ng-container>
+                            </ng-template>
+                        </h4>
+                        <p>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.mostPassengersBookedTotal !==
+                                        null;
+                                    else noMostPassengersBookedTotal
+                                "
+                            >
+                                {{ bookingStats.mostPassengersBookedTotal }}
+                                Passengers
+                            </ng-container>
+                            <ng-template #noMostPassengersBookedTotal>
+                                <ng-container *ngIf="!loading">
+                                    No Data
+                                </ng-container>
+                            </ng-template>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card secondary-card order-2">
+                    <div class="card-body">
+                        <p class="gray-600">Top 3 Best Selling Cruise Ships</p>
+                        <ng-container
+                            *ngIf="
+                                bookingStats &&
+                                    (bookingStats.bestSellingCruiseLine !=
+                                        null ||
+                                        bookingStats.secondBestSellingCruiseLine !=
+                                            null ||
+                                        bookingStats.thirdBestSellingCruiseLine !=
+                                            null);
+                                else noBookingStats
+                            "
+                        >
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.bestSellingCruiseShip != null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div>
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_1st.svg"
+                                        />
+                                    </div>
+                                    <div class="top-3-col">
+                                        <h4 class="gray-700">
+                                            {{
+                                                bookingStats.bestSellingCruiseShip
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.bestSellingCruiseShipTotal !=
+                                                        null;
+                                                    else noBestSellingCruiseShipTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.bestSellingCruiseShipTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noBestSellingCruiseShipTotal
+                                            >
+                                                <ng-container *ngIf="!loading">
+                                                    No Data
+                                                </ng-container>
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.secondBestSellingCruiseShip !=
+                                    null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div>
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_2nd.svg"
+                                        />
+                                    </div>
+                                    <div class="top-3-col">
+                                        <h4 class="gray-700">
+                                            {{
+                                                bookingStats.secondBestSellingCruiseShip
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.secondBestSellingCruiseShipTotal !=
+                                                        null;
+                                                    else noSecondBestSellingCruiseShipTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.secondBestSellingCruiseShipTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noSecondBestSellingCruiseShipTotal
+                                            >
+                                                <ng-container *ngIf="!loading">
+                                                    No Data
+                                                </ng-container>
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.thirdBestSellingCruiseShip !==
+                                    null
+                                "
+                            >
+                                <div class="d-flex">
+                                    <div>
+                                        <img
+                                            src="/assets/icons/ic_agent_dashboard_3rd.svg"
+                                        />
+                                    </div>
+                                    <div class="top-3-col">
+                                        <h4 class="gray-700">
+                                            {{
+                                                bookingStats.thirdBestSellingCruiseShip
+                                            }}
+                                        </h4>
+                                        <p>
+                                            <ng-container
+                                                *ngIf="
+                                                    bookingStats.thirdBestSellingCruiseShipTotal !=
+                                                        null;
+                                                    else noThirdBestSellingCruiseShipTotal
+                                                "
+                                            >
+                                                {{
+                                                    bookingStats.thirdBestSellingCruiseShipTotal
+                                                        | currency
+                                                            : 'USD'
+                                                            : 'symbol'
+                                                            : '1.0-0'
+                                                }}
+                                            </ng-container>
+                                            <ng-template
+                                                #noThirdBestSellingCruiseShipTotal
+                                            >
+                                                <ng-container *ngIf="!loading">
+                                                    No Data
+                                                </ng-container>
+                                            </ng-template>
+                                        </p>
+                                    </div>
+                                </div>
+                            </ng-container>
+                        </ng-container>
+                    </div>
+                </div>
+
+                <div class="card secondary-card order-4">
+                    <div class="card-body">
+                        <p class="gray-600">Best Grossing Tour:</p>
+                        <h4 class="gray-700">
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.bestGrossingTourName !== null;
+                                    else noBestGrossingTourName
+                                "
+                            >
+                                {{ bookingStats.bestGrossingTourName }}
+                            </ng-container>
+                            <ng-template #noBestGrossingTourName>
+                                <ng-container *ngIf="!loading">
+                                    No Data
+                                </ng-container>
+                            </ng-template>
+                        </h4>
+                        <p>
+                            <ng-container
+                                *ngIf="
+                                    bookingStats.bestGrossingTourTotal !== null;
+                                    else noBestGrossingTourTotal
+                                "
+                            >
+                                {{
+                                    bookingStats.bestGrossingTourTotal
+                                        | currency : 'USD' : 'symbol' : '1.0-0'
+                                }}
+                            </ng-container>
+                            <ng-template #noBestGrossingTourTotal>
+                                <ng-container *ngIf="!loading">
+                                    No Data
+                                </ng-container>
+                            </ng-template>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

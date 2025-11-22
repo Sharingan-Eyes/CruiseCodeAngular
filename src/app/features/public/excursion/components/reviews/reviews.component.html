@@ -1,0 +1,133 @@
+<ng-container *ngIf="displayedReviews && tourReviewsCount">
+    <div class="section-container tour-reviews">
+        <div class="section-header-container">
+            <img
+                src="/assets/icons/ic_excursion_review.svg"
+                alt="Review icon"
+            />
+            <h4>Reviews</h4>
+        </div>
+
+        <!-- reviews summary -->
+        <div class="reviews-summary-container">
+            <div class="overall-rating-container">
+                <span class="average-rating h2">{{
+                    tourReviewsCount.ratingAvg
+                }}</span>
+                <p-rating
+                    [ngModel]="tourReviewsCount.ratingAvg"
+                    [cancel]="false"
+                    [stars]="5"
+                    [readonly]="true"
+                >
+                    <ng-template pTemplate="onicon">
+                        <img
+                            src="/assets/icons/ic_rating_filled.svg"
+                            alt="star filled icon"
+                            width="20px"
+                            height="20px"
+                        />
+                    </ng-template>
+                    <ng-template pTemplate="officon">
+                        <img
+                            src="/assets/icons/ic_rating_empty.svg"
+                            alt="star empty icon"
+                            width="20px"
+                            height="20px"
+                        />
+                    </ng-template>
+                </p-rating>
+                <span class="reviews-count body-m"
+                    >({{ tourReviewsCount.totalReview }} Review{{
+                        tourReviewsCount.totalReview === 1 ? '' : 's'
+                    }})</span
+                >
+            </div>
+
+            <div class="tablet">
+                <p-divider layout="horizontal"></p-divider>
+            </div>
+            <div class="desktop">
+                <p-divider layout="vertical"></p-divider>
+            </div>
+
+            <div class="breakdown-container">
+                <ng-container *ngFor="let review of formattedReviews">
+                    <div class="rating-container">
+                        <span class="body-m label">{{ review.label }}</span>
+                        <div class="progressbar-container">
+                            <p-progressBar
+                                [showValue]="false"
+                                [value]="review.percentage"
+                            ></p-progressBar>
+                        </div>
+                        <span class="body-m count">{{ review.count }}</span>
+                    </div>
+                </ng-container>
+            </div>
+
+            <div class="tablet">
+                <p-divider layout="horizontal"></p-divider>
+            </div>
+            <div class="desktop">
+                <p-divider layout="vertical"></p-divider>
+            </div>
+
+            <div class="btn-container">
+                <p-button
+                    (click)="writeReview()"
+                    styleClass="btn-primary-inverse p-button-sm"
+                    >Write A Review</p-button
+                >
+            </div>
+        </div>
+
+        <!-- reviews -->
+        <div class="reviews-container">
+            <ng-container *ngFor="let review of displayedReviews">
+                <div class="review-card">
+                    <span class="body name">{{ review.name }}</span>
+                    <p-rating
+                        [ngModel]="review.rating"
+                        [cancel]="false"
+                        [stars]="5"
+                        [readonly]="true"
+                    >
+                        <ng-template pTemplate="onicon">
+                            <img
+                                src="/assets/icons/ic_rating_filled.svg"
+                                alt="star filled icon"
+                                width="20px"
+                                height="20px"
+                            />
+                        </ng-template>
+                        <ng-template pTemplate="officon">
+                            <img
+                                src="/assets/icons/ic_rating_empty.svg"
+                                alt="star empty icon"
+                                width="20px"
+                                height="20px"
+                            />
+                        </ng-template>
+                    </p-rating>
+                    <p class="body review">{{ review.review }}</p>
+                </div>
+            </ng-container>
+        </div>
+        <ng-container
+            *ngIf="
+                allReviews &&
+                displayedReviews &&
+                allReviews.length !== displayedReviews.length
+            "
+        >
+            <div class="showmore-button-container">
+                <p-button
+                    label="Show More"
+                    styleClass="p-button-link"
+                    (click)="showMore()"
+                ></p-button>
+            </div>
+        </ng-container>
+    </div>
+</ng-container>

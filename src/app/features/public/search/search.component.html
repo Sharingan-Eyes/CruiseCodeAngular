@@ -1,0 +1,157 @@
+<div class="results-container">
+    <div class="search-container tablet-desktop">
+        <ng-container *ngTemplateOutlet="searchtours"></ng-container>
+    </div>
+    <div class="main-content-container">
+        <ng-container *ngIf="isCruise$ | async">
+            <div class="itineraries-container tablet">
+                <ng-container *ngIf="itineraries$ | async as itineraries">
+                    <app-cruise-itinerary-list
+                        [itineraries]="itineraries"
+                        [shipName]="shipName$ | async"
+                        (selectItinerary)="onSelectItinerary($event)"
+                    ></app-cruise-itinerary-list>
+                </ng-container>
+            </div>
+        </ng-container>
+        <div class="tours-container" [class.full-width]="isCruise$ | async">
+            <div class="search-container">
+                <ng-container *ngTemplateOutlet="searchtours"></ng-container>
+            </div>
+            <ng-container
+                *ngIf="{
+                    tours: tours$ | async,
+                    selectedItinerary: selectedItinerary$ | async
+                } as content"
+            >
+                <ng-container
+                    *ngIf="
+                        content.tours && content.tours.length > 0;
+                        else noResults
+                    "
+                >
+                    <div class="heading-container">
+                        <ng-container
+                            *ngIf="
+                                content.selectedItinerary as selectedItinerary;
+                                else allExcursions
+                            "
+                        >
+                            <h1>
+                                {{ selectedItinerary.departureDate | date }}
+                            </h1>
+                            <ng-container
+                                *ngTemplateOutlet="quickActionsButtons"
+                            ></ng-container>
+                        </ng-container>
+                        <ng-template #allExcursions>
+                            <h1>All Excursions</h1>
+                            <ng-container
+                                *ngTemplateOutlet="quickActionsButtons"
+                            ></ng-container>
+                        </ng-template>
+                    </div>
+                    <app-tour-inventory-list
+                        [tours]="content.tours || []"
+                    ></app-tour-inventory-list>
+                </ng-container>
+                <ng-template #noResults>
+                    <div class="heading-container">
+                        <h1>No Excursion Found</h1>
+                        <ng-container
+                            *ngTemplateOutlet="quickActionsButtons"
+                        ></ng-container>
+                    </div>
+                </ng-template>
+                <ng-template #quickActionsButtons>
+                    <div class="buttons-container">
+                        <div class="mobile">
+                            <p-button
+                                (click)="openSearchDrawer()"
+                                styleClass="btn-primary-inverse p-button-sm"
+                            >
+                                <img
+                                    src="/assets/icons/ic_search.svg"
+                                    alt="search icon"
+                                />
+                            </p-button>
+                        </div>
+                        <div *ngIf="isCruise$ | async" class="tablet">
+                            <p-button
+                                (click)="openItinerariesDrawer()"
+                                styleClass="btn-primary-inverse p-button-sm"
+                            >
+                                <ng-template pTemplate="content">
+                                    <div class="button-content-container">
+                                        <img
+                                            src="/assets/icons/ic_itinerary_toggle.svg"
+                                            alt="itinerary icon"
+                                        />
+                                        <span>Show Itinerary</span>
+                                    </div>
+                                </ng-template>
+                            </p-button>
+                        </div>
+                        <ng-container *ngIf="content.selectedItinerary">
+                            <div class="tablet-desktop">
+                                <p-button
+                                    (click)="clearSelectedItinerary()"
+                                    label="View All"
+                                    styleClass="btn-primary p-button-sm"
+                                >
+                                </p-button>
+                            </div>
+                        </ng-container>
+                    </div>
+                </ng-template>
+            </ng-container>
+        </div>
+    </div>
+</div>
+<ng-container *ngIf="isCruise$ | async">
+    <div class="footer-container mobile">
+        <p-button
+            (click)="openItinerariesDrawer()"
+            styleClass="btn-primary-inverse p-button-sm full-width"
+        >
+            <ng-template pTemplate="content">
+                <div class="button-content-container">
+                    <img
+                        src="/assets/icons/ic_itinerary_toggle.svg"
+                        alt="itinerary icon"
+                    />
+                    <span>Show Itinerary</span>
+                </div>
+            </ng-template>
+        </p-button>
+    </div>
+</ng-container>
+
+<!-- TODO: values in the form gets reset when switching between the two views -->
+<ng-template #searchtours>
+    <app-search-tours
+        [currentCruiseSearch]="currentCruiseSearch$ | async"
+        [currentPortSearch]="currentPortSearch$ | async"
+    ></app-search-tours>
+</ng-template>
+
+<!-- itineraries drawer -->
+<p-sidebar
+    [(visible)]="itinerariesDrawerIsOpen"
+    position="left"
+    styleClass="itinerary-drawer"
+    appendTo="body"
+>
+    <ng-container *ngIf="itineraries$ | async as itineraries">
+        <app-cruise-itinerary-list
+            [itineraries]="itineraries"
+            [shipName]="shipName$ | async"
+            (selectItinerary)="onSelectItinerary($event)"
+        ></app-cruise-itinerary-list>
+    </ng-container>
+</p-sidebar>
+
+<!-- search drawer -->
+<p-sidebar [(visible)]="searchDrawerIsOpen" position="right" appendTo="body">
+    <ng-container *ngTemplateOutlet="searchtours"></ng-container>
+</p-sidebar>

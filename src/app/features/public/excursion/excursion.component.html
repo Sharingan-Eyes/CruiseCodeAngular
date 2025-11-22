@@ -1,0 +1,181 @@
+<div class="excursion-container">
+    <ng-container
+        *ngIf="{
+            tourInventoryDetails: tourInventoryDetails$ | async,
+            tourDetails: tourDetails$ | async
+        } as content"
+    >
+        <ng-container
+            *ngIf="content.tourInventoryDetails && content.tourDetails"
+        >
+            <!-- breadcrumbs -->
+            <div class="breadcrumbs-container">
+                <span class="body link" (click)="backToExcursions()"
+                    >All Excursions</span
+                >
+                <img
+                    src="/assets/icons/ic_chevron_right.svg"
+                    alt="chevron icon"
+                    class="icon"
+                />
+                <span class="body current-page">{{
+                    content.tourDetails.tourName
+                }}</span>
+            </div>
+
+            <div class="excursion-inner-container">
+                <div class="excursion-left-container">
+                    <h1>{{ content.tourDetails.tourName }}</h1>
+
+                    <!-- rating -->
+                    <ng-container
+                        *ngIf="
+                            tourReviewsCount$ | async as tourReviews;
+                            else noReviews
+                        "
+                    >
+                        <div
+                            class="rating-container"
+                            (click)="goToReviewsSection()"
+                        >
+                            <p-rating
+                                [ngModel]="tourReviews.ratingAvg"
+                                [cancel]="false"
+                                [stars]="5"
+                                [readonly]="true"
+                            >
+                                <ng-template pTemplate="onicon">
+                                    <img
+                                        src="/assets/icons/ic_rating_filled.svg"
+                                        alt="star filled icon"
+                                        width="20px"
+                                        height="20px"
+                                        class="rating-icon"
+                                    />
+                                </ng-template>
+                                <ng-template pTemplate="officon">
+                                    <img
+                                        src="/assets/icons/ic_rating_empty.svg"
+                                        alt="star empty icon"
+                                        width="20px"
+                                        height="20px"
+                                        class="rating-icon"
+                                    />
+                                </ng-template>
+                            </p-rating>
+                            <span class="body"
+                                >({{ tourReviews.totalReview }} Review{{
+                                    tourReviews.totalReview === 1 ? '' : 's'
+                                }})</span
+                            >
+                        </div>
+                    </ng-container>
+
+                    <ng-template #noReviews>
+                        <div class="rating-container">
+                            <span class="body">No Reviews</span>
+                        </div>
+                    </ng-template>
+
+                    <!-- tour details -->
+                    <div class="tour-details-container">
+                        <div class="tour-detail-container">
+                            <img
+                                src="/assets/icons/ic_search_results_clock.svg"
+                                alt="clock icon"
+                                class="icon"
+                            />
+                            <span class="body"
+                                >{{
+                                    content.tourDetails.duration | slice : 0 : 2
+                                }}
+                                hours
+                                {{
+                                    content.tourDetails.duration | slice : 3 : 5
+                                }}
+                                min
+                            </span>
+                        </div>
+
+                        <div class="tour-detail-container">
+                            <img
+                                src="/assets/icons/ic_search_results_car.svg"
+                                alt="car icon"
+                                class="icon"
+                            />
+                            <span class="body">Pickup Included </span>
+                        </div>
+
+                        <div class="tour-detail-container">
+                            <img
+                                src="/assets/icons/ic_search_results_bars.svg"
+                                alt="activity icon"
+                                class="icon"
+                            />
+                            <span class="body"
+                                >Activity Level -
+                                {{ content.tourDetails.physicalLevel }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <app-image-carousel
+                        [images]="content.tourDetails.tourImageList"
+                    ></app-image-carousel>
+
+                    <div class="tablet">
+                        <ng-container
+                            *ngTemplateOutlet="booking"
+                        ></ng-container>
+                    </div>
+
+                    <div class="excursion-details-container">
+                        <app-description
+                            [details]="content.tourDetails"
+                        ></app-description>
+
+                        <app-restrictions
+                            [details]="content.tourDetails"
+                        ></app-restrictions>
+                        <app-included-excluded
+                            [details]="content.tourDetails"
+                        ></app-included-excluded>
+
+                        <app-itinerary
+                            [details]="content.tourDetails"
+                        ></app-itinerary>
+
+                        <app-faq [details]="content.tourDetails"> </app-faq>
+
+                        <app-pickup-dropoff
+                            [details]="content.tourInventoryDetails"
+                        ></app-pickup-dropoff>
+
+                        <div id="reviews">
+                            <app-reviews
+                                [reviews]="tourReviews$ | async"
+                                [reviewsCount]="tourReviewsCount$ | async"
+                            ></app-reviews>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="excursion-right-container">
+                    <ng-container *ngTemplateOutlet="booking"></ng-container>
+                </div>
+            </div>
+
+            <ng-template #booking>
+                <app-booking
+                    [details]="content.tourDetails"
+                    [inventoryDetails]="content.tourInventoryDetails"
+                    [tourTimes]="tourTimes$ | async"
+                ></app-booking>
+            </ng-template>
+        </ng-container>
+    </ng-container>
+</div>
+
+<!-- modals -->
+<app-write-review></app-write-review>
+<app-add-confirmation></app-add-confirmation>

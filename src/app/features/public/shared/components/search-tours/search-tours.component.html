@@ -1,0 +1,13 @@
+<ng-container *ngIf="searchMode === 'cruise'; else searchPort">
+    <app-cruise-search
+        [currentSearch]="currentCruiseSearch"
+        (toggleSearchMode)="selectSearchMode('port')"
+    ></app-cruise-search>
+</ng-container>
+
+<ng-template #searchPort>
+    <app-port-search
+        [currentSearch]="currentPortSearch"
+        (toggleSearchMode)="selectSearchMode('cruise')"
+    ></app-port-search>
+</ng-template>

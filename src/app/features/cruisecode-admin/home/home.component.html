@@ -1,0 +1,18 @@
+<div class="container">
+    <h1>CruiseCode Admin</h1>
+
+    <p>
+        Administer the CruiseCode application globally. Any changes made in the
+        CruiseCode Admin portal will be applied to the entire CruiseCode app
+        unless specified otherwise.
+    </p>
+
+    <div class="feature-grid-container">
+        <ng-container *ngFor="let feature of adminFeatures">
+            <a class="feature-container" [routerLink]="feature.path">
+                <i [class]="'pi ' + feature.icon"></i>
+                <span class="h3">{{ feature.label }}</span>
+            </a>
+        </ng-container>
+    </div>
+</div>

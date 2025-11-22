@@ -1,0 +1,12 @@
+<ng-container *ngIf="details">
+    <p #description class="description" [class.open]="displayAll">
+        {{ details.shortDescription }}
+        <br /><br />
+        {{ details.description }}
+    </p>
+    <ng-container *ngIf="displayMoreButton">
+        <p-button styleClass="p-button-link" (click)="displayMore()"
+            >Show More</p-button
+        >
+    </ng-container>
+</ng-container>

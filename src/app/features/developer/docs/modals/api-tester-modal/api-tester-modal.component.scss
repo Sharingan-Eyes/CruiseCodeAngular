@@ -1,0 +1,101 @@
+.header-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xs);
+    .tag {
+        padding: var(--spacing-2xs) var(--spacing-xs);
+        border-radius: var(--border-radius-base);
+        color: var(--color-white);
+        font-size: var(--font-size-body-m);
+        font-weight: var(--font-weight-medium);
+    }
+    .tag-get {
+        background-color: var(--color-blue-300);
+    }
+    .tag-post {
+        background-color: var(--color-success);
+    }
+    .tag-put {
+        background-color: var(--color-orange-300);
+    }
+    .tag-delete {
+        background-color: var(--color-error);
+    }
+}
+.api-config-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    justify-content: flex-start;
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        .input-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: stretch;
+            gap: var(--spacing-2xs);
+            label {
+                font-weight: var(--font-weight-medium);
+                width: fit-content;
+            }
+            textarea {
+                min-height: 150px;
+                font-family: monospace;
+            }
+            input {
+                font-family: monospace;
+            }
+            .error-text {
+                font-size: var(--font-size-body-m);
+            }
+        }
+    }
+    .response-section-container {
+        display: flex;
+        flex-direction: column;
+        .section-header {
+            font-size: var(--font-size-body);
+            font-weight: var(--font-weight-medium);
+        }
+        .response-content-container {
+            display: flex;
+            flex-direction: column;
+            .text-prompt {
+                margin-top: var(--spacing-sm);
+            }
+            .http-status {
+                font-size: var(--font-size-body-m);
+            }
+            .payload-container {
+                padding: var(--spacing-sm);
+                background-color: var(--color-white);
+                border: 1px solid var(--color-blue-100);
+                border-radius: var(--border-radius-base);
+                color: var(--color-blue-500);
+                font-family: monospace;
+                overflow-x: auto;
+                max-height: 350px;
+                pre {
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    .action-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-end;
+        gap: var(--spacing-xs);
+        button {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: var(--spacing-2xs);
+        }
+    }
+}

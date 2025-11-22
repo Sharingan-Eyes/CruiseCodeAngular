@@ -1,0 +1,70 @@
+<div class="discount-container">
+    <ng-container *ngIf="displayTextField; else promoButton">
+        <div class="promo-container">
+            <form class="p-inputgroup" (ngSubmit)="onSubmit()">
+                <input
+                    class="promo-input"
+                    type="text"
+                    pInputText
+                    name="promo-code"
+                    placeholder="Add Promo Code"
+                    [(ngModel)]="promoCode"
+                />
+                <button
+                    class="promo-btn p-inputgroup-addon"
+                    type="submit"
+                    pButton
+                    [loading]="status === 'loading'"
+                    [disabled]="!promoCode"
+                >
+                    <ng-container *ngIf="status !== 'loading'">
+                        Apply
+                    </ng-container>
+                </button>
+            </form>
+            <div [ngSwitch]="status" class="status">
+                <div *ngSwitchCase="'idle'">
+                    <ng-container
+                        *ngIf="
+                            discountCodeApplied$ | async as discountCodeApplied
+                        "
+                    >
+                        <span class="body-m success"
+                            ><b>{{ discountCodeApplied | uppercase }}</b> promo
+                            code applied</span
+                        >
+                    </ng-container>
+                </div>
+                <div *ngSwitchCase="'success'">
+                    <ng-container
+                        *ngIf="
+                            discountCodeApplied$ | async as discountCodeApplied
+                        "
+                    >
+                        <span class="body-m success"
+                            ><b>{{ discountCodeApplied | uppercase }}</b> promo
+                            code applied</span
+                        >
+                    </ng-container>
+                </div>
+                <span *ngSwitchCase="'error'" class="body-m error"
+                    >Invalid promo code</span
+                >
+                <span *ngSwitchDefault>
+                    <!-- display nothing -->
+                </span>
+            </div>
+        </div>
+    </ng-container>
+
+    <ng-template #promoButton>
+        <button
+            pButton
+            class="p-button-link btn-promo"
+            (click)="displayTextField = true"
+        >
+            <img src="/assets/icons/ic_plus.svg" alt="Add Promo Code Icon" />
+            <span class="h4 margin-y-0">Add Promo Code</span>
+        </button>
+    </ng-template>
+</div>

@@ -1,0 +1,30 @@
+<ng-container *ngIf="details">
+    <div class="tour-itinerary section-container">
+        <div class="section-header-container">
+            <img
+                src="/assets/icons/ic_excursion_itinerary.svg"
+                alt="Cancel icon"
+            />
+            <h4>Tour Itinerary</h4>
+        </div>
+        <div class="timeline-container">
+            <p-timeline [value]="details.tourItineraryList" [align]="'left'">
+                <ng-template pTemplate="content" let-event>
+                    <div class="content-outer-container">
+                        <img
+                            src="/assets/icons/ic_search_results_clock.svg"
+                            alt="Clock icon"
+                        />
+                        <div class="content-inner-container">
+                            <span>{{ event.time }}</span>
+                            <span>{{ event.description }}</span>
+                        </div>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="marker">
+                    <div class="marker"></div>
+                </ng-template>
+            </p-timeline>
+        </div>
+    </div>
+</ng-container>

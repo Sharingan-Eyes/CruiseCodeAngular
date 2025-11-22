@@ -1,0 +1,19 @@
+.page-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    .content-container {
+        width: 100%;
+        max-width: 1024px;
+        padding: var(--spacing-xl);
+    }
+}
+
+@media (max-width: 1024px) {
+    .page-container {
+        .content-container {
+            padding: 0;
+        }
+    }
+}

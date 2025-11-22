@@ -1,0 +1,9 @@
+.api-key-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    .prompt {
+        color: var(--color-gray-600);
+    }
+}

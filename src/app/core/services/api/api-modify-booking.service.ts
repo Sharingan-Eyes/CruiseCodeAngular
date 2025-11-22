@@ -1,0 +1,124 @@
+import { Injectable, inject } from '@angular/core';
+import {
+    ApiRoutes,
+    BookingCancellationRefundAmount,
+    BookingCartAmount,
+    CancellationReason,
+    CompleteBookingDetails,
+    DeleteBookingItem,
+    GetBookingAmountDetail,
+    UpdateBookingDetails,
+} from '@app/core';
+import { catchError } from 'rxjs';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { ApiHelperService } from './api-helper.service';
+
+@Injectable({
+    providedIn: 'root',
+})
+export class ApiModifyBookingService {
+    private http = inject(HttpClient);
+    private apiHelperService = inject(ApiHelperService);
+
+    getTotalBookingAmount(data: GetBookingAmountDetail) {
+        return this.http
+            .post<{
+                success: boolean;
+                data: BookingCartAmount;
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}GetTotalBookingAmount`, data)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    manageBooking(data: UpdateBookingDetails) {
+        return this.http
+            .post<{
+                success: boolean;
+                data: {
+                    success: boolean;
+                    data: UpdateBookingDetails;
+                    error?: string[];
+                };
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}ManageBooking`, data)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    manageBookingWithRefund(data: UpdateBookingDetails) {
+        return this.http
+            .post<{
+                success: boolean;
+                data: {
+                    success: boolean;
+                    data: UpdateBookingDetails;
+                    error?: string[];
+                };
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}ManageBookingWithRefund`, data)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    updateBooking(data: CompleteBookingDetails) {
+        return this.http
+            .post<{
+                success: boolean;
+                data: CompleteBookingDetails;
+                errors?: string[];
+            }>(`${ApiRoutes.tourInventory}ManageBooking`, data)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    getCancellationReasonList() {
+        return this.http
+            .get<{
+                success: boolean;
+                data: CancellationReason[];
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}GetCancellationReasonList`)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    getBookingCancellationRefundAmount(
+        reservationBookingId: string,
+        applyRefundPolicy: boolean,
+        cancellationReasonID: number
+    ) {
+        let params = new HttpParams();
+        params = params.append('reservationBookingId', reservationBookingId);
+        params = params.append('applyRefundPolicy', applyRefundPolicy);
+        params = params.append('cancellationReasonID', cancellationReasonID);
+        return this.http
+            .get<{
+                success: boolean;
+                data: BookingCancellationRefundAmount[];
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}GetBookingCancellationRefundAmount`, {
+                params: params,
+            })
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    getBookingTransactionStatus(reservationBookingId: string) {
+        let params = new HttpParams();
+        params = params.append('reservationBookingId', reservationBookingId);
+        return this.http
+            .get<{
+                success: boolean;
+                data: string;
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}GetBookingTransactionStatus`, {
+                params: params,
+            })
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+
+    deleteBooking(data: DeleteBookingItem) {
+        return this.http
+            .post<{
+                success: boolean;
+                data: string;
+                error?: string;
+            }>(`${ApiRoutes.tourInventory}DeleteBooking`, data)
+            .pipe(catchError(this.apiHelperService.handleError));
+    }
+}

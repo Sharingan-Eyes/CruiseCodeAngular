@@ -1,0 +1,23 @@
+.demo-container {
+    .demo-config {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        form {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            gap: var(--spacing-xs);
+            width: 100%;
+            .input-container {
+                display: flex;
+                flex-direction: column;
+                flex-grow: 1;
+                width: 100%;
+            }
+            .btn {
+                flex-shrink: 0;
+            }
+        }
+    }
+}

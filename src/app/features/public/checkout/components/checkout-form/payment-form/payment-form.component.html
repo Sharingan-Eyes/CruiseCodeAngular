@@ -1,0 +1,146 @@
+<ng-container *ngIf="{ cartItems: cartItems$ | async } as data">
+    <form [formGroup]="paymentInfo">
+        <ng-container
+            *ngIf="{
+                isLoggedIn: (isLoggedIn$ | async) === true,
+                allowInvoice: (allowInvoice$ | async) === true
+            } as checkboxes"
+        >
+            <div
+                *ngIf="checkboxes.allowInvoice"
+                class="checkbox-options-container"
+            >
+                <label for="invoiceLater">Invoice Later?</label>
+                <p-checkbox
+                    styleClass="checkbox-option"
+                    formControlName="invoiceLater"
+                    value="true"
+                    inputId="invoiceLater"
+                    [binary]="true"
+                ></p-checkbox>
+            </div>
+
+            <div
+                *ngIf="
+                    checkboxes.isLoggedIn &&
+                    paymentInfo.controls.invoiceLater.value === false
+                "
+                class="checkbox-options-container"
+            >
+                <label for="saveCardInformation">Save Card Information?</label>
+                <p-checkbox
+                    styleClass="checkbox-option"
+                    formControlName="saveCardInformation"
+                    value="true"
+                    inputId="saveCardInformation"
+                    [binary]="true"
+                ></p-checkbox>
+            </div>
+        </ng-container>
+        <div class="input-container">
+            <div class="info-wrapper full-width">
+                <label for="cardHolderName">Card Holder Name</label>
+                <input
+                    formControlName="cardHolderName"
+                    id="cardHolderName"
+                    name="cardHolderName"
+                    type="text"
+                    class="form-control form-control-custom"
+                    autocomplete="off"
+                    pInputText
+                />
+            </div>
+            <div class="info-wrapper full-width">
+                <label for="cardNumber">Card Number</label>
+                <span class="card-wrapper">
+                    <p-inputMask
+                        [mask]="masks.cardNumber.mask"
+                        [unmask]="true"
+                        [autoClear]="false"
+                        formControlName="cardNumber"
+                        id="cardNumber"
+                        name="cardNumber"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                    ></p-inputMask>
+
+                    <ng-container *ngIf="cardType">
+                        <app-cc-identification
+                            class="card-type-icon"
+                            [cardType]="cardType"
+                        ></app-cc-identification>
+                    </ng-container>
+                </span>
+            </div>
+            <div class="info-wrapper">
+                <label for="expDateMonth">Expiration Date</label>
+                <div class="expiration-date-container">
+                    <!-- <input
+                        formControlName="expDateMonth"
+                        id="expDateMonth"
+                        name="expDateMonth"
+                        type="number"
+                        min="1"
+                        max="12"
+                        class="date-input"
+                        autocomplete="off"
+                        pInputText
+                    /> -->
+                    <p-dropdown
+                        formControlName="expDateMonth"
+                        id="expDateMonth"
+                        name="expDateMonth"
+                        [options]="ccMonthOptions"
+                        class="date-input"
+                        [style]="{ width: '100%' }"
+                        placeholder="MM"
+                    ></p-dropdown>
+                    /
+                    <p-dropdown
+                        formControlName="expDateYear"
+                        id="expDateYear"
+                        name="expDateYear"
+                        [options]="ccYearOptions"
+                        class="date-input"
+                        [style]="{ width: '100%' }"
+                        placeholder="YYYY"
+                    ></p-dropdown>
+                    <!-- <input
+                        formControlName="expDateYear"
+                        id="expDateYear"
+                        name="expDateYear"
+                        type="number"
+                        class="date-input"
+                        autocomplete="off"
+                        pInputText
+                    /> -->
+                </div>
+            </div>
+            <div class="info-wrapper">
+                <label for="cardCode">Card Code</label>
+                <input
+                    formControlName="cardCode"
+                    id="cardCode"
+                    name="cardCode"
+                    type="text"
+                    class="form-control form-control-custom"
+                    autocomplete="off"
+                    pInputText
+                />
+            </div>
+        </div>
+        <button
+            pButton
+            class="btn-book btn-primary"
+            [disabled]="!data.cartItems || data.cartItems.length === 0"
+            (click)="book()"
+        >
+            <img
+                src="/assets/icons/ic_secure_checkout.svg"
+                alt="Checkout Icon"
+            />
+            Book Now
+        </button>
+    </form>
+</ng-container>

@@ -1,0 +1,25 @@
+<div class="card">
+    <div class="card-header">
+        <img
+            src="/assets/icons/ic_agent_dashboard_sales_dark.svg"
+            alt="Sales by Month Icon"
+        />
+        <h2>Sales By Month</h2>
+    </div>
+    <div class="card-body">
+        <ng-container
+            *ngIf="salesByMonthChartData && (salesByMonthChartData.datasets?.[0]?.data?.length > 0 || salesByMonthChartData.datasets?.[1]?.data?.length > 0 || salesByMonthChartData.datasets?.[2]?.data?.length > 0); else noData"
+        >
+            <app-line-chart
+                [chartData]="salesByMonthChartData"
+            ></app-line-chart>
+        </ng-container>
+        <ng-template #noData>
+            <ng-container *ngIf="!loading">
+                <div class="empty-state">
+                    <span class="h4">No Data</span>
+                </div>
+            </ng-container>
+        </ng-template>
+    </div>
+</div>

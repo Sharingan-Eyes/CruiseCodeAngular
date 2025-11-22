@@ -1,0 +1,41 @@
+.modal-inner-container {
+    form {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--spacing-xs);
+        .input-container {
+            width: 40%;
+            flex-grow: 1;
+            flex-shrink: 1;
+            input {
+                width: 100%;
+            }
+        }
+        .textarea-container {
+            width: 100%;
+            textarea {
+                width: 100%;
+                height: 130px;
+            }
+        }
+        .rating-container {
+            width: 100%;
+            margin-top: var(--spacing-2xs);
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: var(--spacing-2xs);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-inner-container {
+        form {
+            .input-container {
+                width: 100%;
+            }
+        }
+    }
+}

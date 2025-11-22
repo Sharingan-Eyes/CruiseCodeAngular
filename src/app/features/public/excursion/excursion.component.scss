@@ -1,0 +1,113 @@
+.excursion-container {
+    padding: var(--spacing-2xl) calc(2 * var(--spacing-2xl));
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px); // account for header height
+    gap: var(--spacing-xs);
+
+    .breadcrumbs-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-2xs);
+        span {
+            color: var(--color-gray-600);
+            &.link {
+                cursor: pointer;
+            }
+            &.current-page {
+                color: var(--color-gray-700);
+                font-weight: var(--font-weight-semibold);
+                text-decoration: underline;
+                text-underline-offset: 5px;
+            }
+        }
+    }
+
+    .excursion-inner-container {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--spacing-xl);
+        .excursion-left-container {
+            display: flex;
+            flex-direction: column;
+            width: 65%;
+            flex-grow: 1;
+            flex-shrink: 1;
+        }
+        .excursion-right-container {
+            display: flex;
+            flex-direction: column;
+            width: 30%;
+            flex-grow: 1;
+        }
+    }
+
+    .rating-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-md);
+    }
+
+    .tour-details-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-md);
+        margin: var(--spacing-xs) 0;
+        .tour-detail-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: var(--spacing-2xs);
+            img {
+                height: 20px;
+                width: 20px;
+                object-fit: contain;
+            }
+            span {
+                color: var(--color-gray-700);
+            }
+        }
+    }
+
+    .excursion-details-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xl);
+    }
+}
+
+.tablet {
+    display: none;
+}
+@media (max-width: 1340px) {
+    .excursion-container {
+        padding: var(--spacing-2xl);
+        .excursion-inner-container {
+            .excursion-left-container {
+                width: 100%;
+            }
+            .excursion-right-container {
+                display: none;
+            }
+        }
+    }
+    .tablet {
+        display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    .excursion-container {
+        padding: var(--spacing-xl);
+        .tour-details-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-2xs);
+            align-items: flex-start;
+        }
+    }
+}

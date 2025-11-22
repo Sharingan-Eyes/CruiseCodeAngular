@@ -1,0 +1,90 @@
+.icon {
+    color: #053654;
+}
+
+.mobile {
+    display: none;
+    width: 100%;
+}
+
+.desktop {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+}
+
+label {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-heading-sm);
+    line-height: var(--line-height-l);
+    margin: 0 var(--spacing-3xs);
+}
+
+.filter-label {
+    margin: 0 var(--spacing-3xs);
+}
+::ng-deep .p-calendar {
+    width: 100%;
+    max-width: none;
+    border-radius: var(--border-radius-base);
+    gap: 5px;
+    border: 1px solid var(--gray-300);
+    background-color: #fff;
+    &:hover {
+        border-color: #3b82f6; // default from primeng
+    }
+}
+
+::ng-deep .p-calendar-w-btn .p-inputtext {
+    background-color: #fff;
+    border: none;
+}
+::ng-deep .p-calendar-w-btn .p-datepicker-trigger {
+    color: var(--color-blue-500);
+    background-color: #fff;
+    border-color: #ced4da;
+    border: none;
+    border-radius: var(--border-radius-base) !important;
+    color: var(--color-blue-500);
+    &:hover {
+        background-color: #fff;
+    }
+}
+::ng-deep .calendar-icon .p-button-icon {
+    color: var(--color-blue-500);
+}
+
+::ng-deep .p-calendar > input {
+    border-radius: var(--border-radius-base) !important;
+}
+
+::ng-deep .p-dropdown {
+    border: 1px solid var(--gray-300);
+    width: 100%;
+    max-width: 100% !important;
+}
+
+@media screen and (max-width: 1024px) {
+    .mobile {
+        display: flex;
+    }
+
+    .desktop {
+        display: none;
+    }
+
+    .date-wrapper {
+        padding: var(--spacing-xs);
+        background-color: var(--color-white);
+        width: 100%;
+        display: flex;
+        gap: var(--spacing-xs);
+        .calendar-container,
+        .dropdown-container {
+            width: 45%;
+            flex-grow: 1;
+        }
+    }
+}

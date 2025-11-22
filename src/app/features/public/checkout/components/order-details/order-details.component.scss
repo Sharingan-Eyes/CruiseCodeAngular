@@ -1,0 +1,66 @@
+.container {
+    background-color: var(--color-gray-100);
+    border-radius: var(--border-radius-base);
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--spacing-md);
+
+        h2 {
+            margin: 0;
+        }
+
+        .btn-primary-inverse {
+            background-color: var(--color-white) !important;
+            padding: var(--spacing-xs) var(--spacing-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .summary-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        .cost-wrapper {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            &.total {
+                font-weight: var(--font-weight-medium);
+            }
+            .discount-code {
+                font-weight: var(--font-weight-medium) !important;
+            }
+        }
+    }
+
+    .action-btn-container {
+        width: 100%;
+        flex-direction: column;
+        display: flex;
+        gap: var(--spacing-2xs);
+        .btn-primary,
+        .btn-primary-inverse {
+            padding: var(--spacing-xs) var(--spacing-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+}
+
+.feesbreakdown-tooltip {
+    white-space: pre-wrap;
+}
+
+.p-button-link {
+    font-size: var(--font-size-body-s);
+}
+
+.taxes-tooltip {
+    margin-bottom: -6px;
+}

@@ -1,0 +1,90 @@
+<!-- add confirmation -->
+<ng-container *ngIf="cartItem">
+    <p-dialog
+        header="We added in you cart"
+        [(visible)]="isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [style]="{ width: '60vw', height: 'auto' }"
+        [breakpoints]="{ '768px': '90vw' }"
+        [draggable]="false"
+        [resizable]="false"
+        styleClass="add-dialog"
+    >
+        <ng-template pTemplate="header">
+            <h3>We added in your cart</h3>
+        </ng-template>
+        <div class="divider"></div>
+        <div class="dialog-container">
+            <div class="content-container">
+                <div class="text-container">
+                    <span class="h4">
+                        {{ cartItem.tourName }}
+                    </span>
+                    <ng-container
+                        *ngIf="cartItem.bookingDate && cartItem.bookingTime"
+                    >
+                        <div class="row-container">
+                            <img
+                                src="/assets/icons/ic_search_calendar_alt.svg"
+                                alt="Calendar icon"
+                            />
+                            <span class="body-lg">
+                                {{ cartItem.bookingDate | date : 'longDate' }}
+                                {{ cartItem.bookingTime | timeFormat }}
+                            </span>
+                        </div>
+                    </ng-container>
+                    <div class="row-container">
+                        <img
+                            src="/assets/icons/ic_users_alt.svg"
+                            alt="User icon"
+                        />
+                        <span class="body-lg">
+                            {{ cartItem.adults }} Adults,
+                            {{ cartItem.children }}
+                            Children<ng-container *ngIf="cartItem.infants > 0"
+                                >,
+                                {{ cartItem.infants }}
+                                Infants
+                            </ng-container>
+                        </span>
+                    </div>
+                    <div class="price-container">
+                        <span>Price</span>
+                        <span class="body-xl">{{
+                            cartItem.adultPrice * cartItem.adults +
+                                cartItem.childPrice * cartItem.children
+                                | currency : 'USD'
+                        }}</span>
+                    </div>
+
+                    <div class="buttons-container">
+                        <button
+                            pButton
+                            class="btn-primary-inverse"
+                            (click)="backToShopping()"
+                        >
+                            Add More Items
+                        </button>
+                        <button
+                            pButton
+                            class="btn-primary"
+                            (click)="goToCart()"
+                        >
+                            Go To Cart
+                        </button>
+                    </div>
+                </div>
+
+                <div class="image-container">
+                    <img
+                        class="product-image"
+                        [src]="cartItem.shoppingCartImagePath"
+                        [alt]="cartItem.tourName + ' Slideshow image'"
+                    />
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+</ng-container>

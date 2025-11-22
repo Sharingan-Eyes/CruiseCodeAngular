@@ -1,0 +1,25 @@
+<div class="card">
+    <div class="card-header">
+        <img
+            src="/assets/icons/ic_agent_dashboard_sales_dark.svg"
+            alt="Sales by day Icon"
+        />
+        <h2>Sales By Day</h2>
+    </div>
+    <div class="card-body">
+        <ng-container
+            *ngIf="salesByDayChartData && (salesByDayChartData.datasets?.[0]?.data?.length > 0 || salesByDayChartData.datasets?.[1]?.data?.length > 0 || salesByDayChartData.datasets?.[2]?.data?.length > 0); else noData"
+        >
+            <app-vertical-bar-chart
+                [chartData]="salesByDayChartData"
+            ></app-vertical-bar-chart>
+        </ng-container>
+        <ng-template #noData>
+            <ng-container *ngIf="!loading">
+                <div class="empty-state">
+                    <span class="h4">No Data</span>
+                </div>
+            </ng-container>
+        </ng-template>
+    </div>
+</div>

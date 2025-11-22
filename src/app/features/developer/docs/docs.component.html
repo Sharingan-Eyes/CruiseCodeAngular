@@ -1,0 +1,146 @@
+<ng-container *ngIf="docsData">
+    <div>
+        <h1>{{ docsData.displayName }}</h1>
+
+        <ng-container *ngIf="docsData.description">
+            <p>{{ docsData.description }}</p>
+        </ng-container>
+
+        <!-- paths -->
+        <ng-container *ngIf="docsData.paths | orderBy as paths">
+            <ng-container *ngFor="let path of paths">
+                <div [id]="path.path" class="path-container">
+                    <div class="path-header-container">
+                        <h2>{{ path.path }}</h2>
+                        <div
+                            [class]="'tag tag-' + (path.httpMethod | lowercase)"
+                        >
+                            {{ path.httpMethod }}
+                        </div>
+                    </div>
+                    <ng-container *ngIf="path.description">
+                        <p>{{ path.description }}</p>
+                    </ng-container>
+
+                    <!-- request -->
+                    <ng-container *ngIf="path.request.length > 0">
+                        <div class="requests-container">
+                            <h3>Request Parameters</h3>
+                            <p-table
+                                [value]="path.request"
+                                styleClass="p-datatable-customers p-datatable-gridlines"
+                            >
+                                <ng-template
+                                    pTemplate="header"
+                                    class="p-datatable-header"
+                                >
+                                    <tr>
+                                        <th>Field Name</th>
+                                        <th>Type</th>
+                                        <th>Required</th>
+                                        <th>Example</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                </ng-template>
+                                <ng-template pTemplate="body" let-data>
+                                    <tr [class.required]="data.required">
+                                        <td>{{ data.fieldName }}</td>
+                                        <td>{{ data.fieldType }}</td>
+                                        <td>{{ data.required }}</td>
+                                        <td>{{ data.example }}</td>
+                                        <td>{{ data.notes || '' }}</td>
+                                    </tr>
+                                </ng-template>
+                            </p-table>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="path.samples.request as requestSample">
+                        <div>
+                            <div class="request-section-header">
+                                <h4>Sample Request</h4>
+                                <button
+                                    pButton
+                                    class="btn-primary-inverse"
+                                    (click)="openApiTester(path)"
+                                >
+                                    Try it yourself
+                                </button>
+                            </div>
+                            <div class="code-sample-container">
+                                <pre>{{ requestSample | json }}</pre>
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <!-- responses -->
+                    <div class="responses-container">
+                        <div class="response-header-container">
+                            <h3>Success Response</h3>
+                            <ng-container *ngIf="!path.samples.request">
+                                <button
+                                    pButton
+                                    class="btn-primary-inverse"
+                                    (click)="openApiTester(path)"
+                                >
+                                    Try it yourself
+                                </button>
+                            </ng-container>
+                        </div>
+                        <div class="success-response-content-container">
+                            <ng-container
+                                *ngIf="(path.response.success | keyvalue)?.[0] as defaultSuccess"
+                            >
+                                <span class="fieldname">HTTP Status Code:</span>
+                                <span class="fieldvalue">{{
+                                    defaultSuccess?.key || '-'
+                                }}</span>
+
+                                <span class="fieldname">Description:</span>
+                                <span class="fieldvalue">{{
+                                    defaultSuccess?.value?.description || '-'
+                                }}</span>
+
+                                <span class="fieldname">Response Payload:</span>
+                                <ng-container
+                                    *ngIf="
+                                        path.samples.response as responseSample
+                                    "
+                                >
+                                    <div class="code-sample-container">
+                                        <pre>{{ responseSample | json }}</pre>
+                                    </div>
+                                </ng-container>
+                            </ng-container>
+                        </div>
+
+                        <h3>Error Responses</h3>
+                        <p-table
+                            [value]="path.response.error | keyvalue"
+                            styleClass="p-datatable-customers p-datatable-gridlines"
+                        >
+                            <ng-template
+                                pTemplate="header"
+                                class="p-datatable-header"
+                            >
+                                <tr>
+                                    <th>HTTP Status Code</th>
+                                    <th>Description</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                                <tr>
+                                    <td>{{ data.key }}</td>
+                                    <td>{{ data.value.description }}</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div>
+                </div>
+                <p-divider></p-divider>
+            </ng-container>
+        </ng-container>
+    </div>
+</ng-container>
+
+<app-api-tester-modal></app-api-tester-modal>

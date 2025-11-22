@@ -1,0 +1,267 @@
+<div class="container">
+    <h2>Global Features</h2>
+
+    <p>Enable and disable CruiseCode features globally.</p>
+
+    <div class="content-container">
+        <ng-container *ngIf="prodFeatures$ | async as prodFeatures">
+            <button
+                pButton
+                (click)="openAddNewFeatureModal()"
+                class="btn-primary-inverse"
+            >
+                <i class="pi pi-plus"></i>
+                Add New Feature
+            </button>
+            <p-tabView styleClass="featuregroup-tabview">
+                <p-tabPanel header="Operator">
+                    <ng-container
+                        *ngTemplateOutlet="
+                            featuresAccordion;
+                            context: { $implicit: prodFeatures.operator }
+                        "
+                    ></ng-container>
+                </p-tabPanel>
+                <p-tabPanel header="Guest">
+                    <ng-container
+                        *ngTemplateOutlet="
+                            featuresAccordion;
+                            context: { $implicit: prodFeatures.guest }
+                        "
+                    ></ng-container>
+                </p-tabPanel>
+                <p-tabPanel header="Others">
+                    <ng-container
+                        *ngTemplateOutlet="
+                            featuresAccordion;
+                            context: { $implicit: prodFeatures.other }
+                        "
+                    ></ng-container>
+                </p-tabPanel>
+
+                <ng-template #featuresAccordion let-features>
+                    <p-accordion styleClass="features-accordion">
+                        <ng-container
+                            *ngFor="
+                                let category of features;
+                                trackBy: featureFlagsTrackBy
+                            "
+                        >
+                            <p-accordionTab>
+                                <ng-template pTemplate="header">
+                                    <div class="category-container">
+                                        <div class="category-header-container">
+                                            <div class="header-inner-container">
+                                                <h3>
+                                                    {{
+                                                        category.name
+                                                            | featureDisplayName
+                                                    }}
+                                                    Feature
+                                                </h3>
+                                                <button
+                                                    pButton
+                                                    class="btn-text"
+                                                    rounded="true"
+                                                    (click)="
+                                                        openAddNewPageForFeatureModal(
+                                                            category.id,
+                                                            category.name,
+                                                            $event
+                                                        )
+                                                    "
+                                                    icon="pi pi-plus"
+                                                    pTooltip="Add new page"
+                                                ></button>
+                                            </div>
+                                            <!-- went with custom button instead of primeng's togglebutton 
+                                                    or inputswitch due to those components flickering when used
+                                                    in an ngFor
+                                                -->
+                                            <div class="row-action-container">
+                                                <button
+                                                    pButton
+                                                    (click)="
+                                                        toggleCategory(
+                                                            category,
+                                                            !category.isActive,
+                                                            $event
+                                                        )
+                                                    "
+                                                    [class.btn-primary]="
+                                                        category.isActive
+                                                    "
+                                                    [class.btn-primary-inverse]="
+                                                        !category.isActive
+                                                    "
+                                                >
+                                                    {{
+                                                        category.isActive
+                                                            ? 'Enabled'
+                                                            : 'Disabled'
+                                                    }}
+                                                </button>
+                                                <button
+                                                    pButton
+                                                    (click)="
+                                                        deleteFeature(
+                                                            category.id,
+                                                            $event
+                                                        )
+                                                    "
+                                                    class="btn-danger"
+                                                    pTooltip="Delete Feature"
+                                                >
+                                                    <i class="pi pi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ng-template>
+                                <div>
+                                    <ng-container
+                                        *ngFor="
+                                            let page of category.pages;
+                                            trackBy: featureFlagsTrackBy
+                                        "
+                                    >
+                                        <div class="page-container">
+                                            <div class="page-header-container">
+                                                <div
+                                                    class="header-inner-container"
+                                                >
+                                                    <h4>
+                                                        {{ page.name }}
+                                                        Page
+                                                    </h4>
+                                                    <button
+                                                        pButton
+                                                        class="btn-text"
+                                                        rounded="true"
+                                                        (click)="
+                                                            openAddNewFeatureForPageModal(
+                                                                page.id,
+                                                                page.name
+                                                            )
+                                                        "
+                                                        icon="pi pi-plus"
+                                                        pTooltip="Add new feature for page"
+                                                    ></button>
+                                                </div>
+                                                <div
+                                                    class="row-action-container"
+                                                >
+                                                    <button
+                                                        pButton
+                                                        (click)="
+                                                            togglePage(
+                                                                page,
+                                                                !page.isActive
+                                                            )
+                                                        "
+                                                        [class.btn-primary]="
+                                                            page.isActive &&
+                                                            category.isActive
+                                                        "
+                                                        [class.btn-primary-inverse]="
+                                                            !page.isActive ||
+                                                            !category.isActive
+                                                        "
+                                                        [disabled]="
+                                                            !category.isActive
+                                                        "
+                                                    >
+                                                        {{
+                                                            page.isActive &&
+                                                            category.isActive
+                                                                ? 'Enabled'
+                                                                : 'Disabled'
+                                                        }}
+                                                    </button>
+                                                    <button
+                                                        pButton
+                                                        (click)="
+                                                            deletePage(page.id)
+                                                        "
+                                                        class="btn-danger"
+                                                        pTooltip="Delete Page"
+                                                    >
+                                                        <i
+                                                            class="pi pi-trash"
+                                                        ></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <ng-container
+                                                *ngFor="
+                                                    let feature of page.pageFeatures;
+                                                    trackBy: featureFlagsTrackBy
+                                                "
+                                            >
+                                                <div class="feature-container">
+                                                    <span>{{
+                                                        feature.name
+                                                    }}</span>
+                                                    <div
+                                                        class="row-action-container"
+                                                    >
+                                                        <button
+                                                            pButton
+                                                            (click)="
+                                                                toggleFeature(
+                                                                    feature,
+                                                                    !feature.isActive
+                                                                )
+                                                            "
+                                                            [class.btn-primary]="
+                                                                feature.isActive &&
+                                                                category.isActive &&
+                                                                page.isActive
+                                                            "
+                                                            [class.btn-primary-inverse]="
+                                                                !feature.isActive ||
+                                                                !category.isActive ||
+                                                                !page.isActive
+                                                            "
+                                                            [disabled]="
+                                                                !category.isActive ||
+                                                                !page.isActive
+                                                            "
+                                                        >
+                                                            {{
+                                                                feature.isActive &&
+                                                                category.isActive &&
+                                                                page.isActive
+                                                                    ? 'Enabled'
+                                                                    : 'Disabled'
+                                                            }}
+                                                        </button>
+                                                        <button
+                                                            pButton
+                                                            (click)="
+                                                                deletePageFeature(
+                                                                    feature.id
+                                                                )
+                                                            "
+                                                            class="btn-danger"
+                                                            pTooltip="Delete Page Feature"
+                                                        >
+                                                            <i
+                                                                class="pi pi-trash"
+                                                            ></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
+                                        </div>
+                                    </ng-container>
+                                </div>
+                            </p-accordionTab>
+                        </ng-container>
+                    </p-accordion>
+                </ng-template>
+            </p-tabView>
+        </ng-container>
+        <!-- </ng-container> -->
+    </div>
+</div>

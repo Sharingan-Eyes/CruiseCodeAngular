@@ -1,0 +1,91 @@
+<ng-container *ngIf="{ data: cartData$ | async } as cart">
+    <div class="container-fluid">
+        <!-- TODO: removing this for now as there are multiple
+        points of entry to the cart, so it doesn't really work with
+        the three-level breadcrumbs. -->
+        <!-- <div class="breadcrumbs-container">
+        <span class="body">All Excursions</span>
+        <img
+            src="/assets/icons/ic_chevron_right.svg"
+            alt="chevron icon"
+            class="icon"
+        />
+        <span class="body">Glacier Point Wilderness Safari</span>
+        <img
+            src="/assets/icons/ic_chevron_right.svg"
+            alt="chevron icon"
+            class="icon"
+        />
+        <span class="body current-page">Cart</span>
+    </div> -->
+
+        <div class="cart-items-container">
+            <h3 class="page-heading">My Shopping Cart</h3>
+            <ng-container *ngIf="cart.data && cart.data.length > 0; else empty">
+                <ng-container
+                    *ngFor="let cartItem of cart.data; trackBy: cartTrackBy"
+                >
+                    <app-cart-item
+                        [cartItem]="cartItem"
+                        (update)="update($event)"
+                        (remove)="
+                            openRemoveCartItemConfirmationDialog(cartItem)
+                        "
+                        (updateBookingTime)="
+                            openUpdateBookingTimeDialog(cartItem)
+                        "
+                    ></app-cart-item>
+                </ng-container>
+                <div class="estimated-total-row">
+                    <div class="header-col">
+                        <span class="h2">Estimated Total</span
+                        ><span class="body-s gray-600"
+                            >(Estimated Taxes and fees calculated at
+                            checkout)</span
+                        >
+                    </div>
+                    <div class="total-col">
+                        <ng-container
+                            *ngIf="estimatedTotal$ | async as estimatedTotal"
+                        >
+                            <span class="h2">
+                                {{ estimatedTotal | currency : 'USD' }}
+                            </span>
+                        </ng-container>
+                    </div>
+                </div>
+            </ng-container>
+            <ng-template #empty>
+                <span class="body">No items found in cart.</span>
+            </ng-template>
+
+            <p-divider></p-divider>
+            <div class="bottom-row">
+                <div class="card-accepted-container">
+                    <span class="body-lg">We Accept</span>
+                    <app-credit-card-icons></app-credit-card-icons>
+                </div>
+                <div class="btn-container">
+                    <button
+                        pButton
+                        class="btn-primary-inverse"
+                        (click)="home()"
+                    >
+                        Add More Items
+                    </button>
+                    <button
+                        pButton
+                        class="btn-primary"
+                        [disabled]="!cart.data || cart.data.length === 0"
+                        (click)="checkout()"
+                    >
+                        Proceed to Booking
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</ng-container>
+
+<app-remove-confirmation></app-remove-confirmation>
+<app-update-booking-time></app-update-booking-time>

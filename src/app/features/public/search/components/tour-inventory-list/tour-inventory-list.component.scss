@@ -1,0 +1,144 @@
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    .card {
+        padding: var(--spacing-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+        border-radius: var(--border-radius-lg);
+        .card-inner-container {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: var(--spacing-md);
+            .tour-image {
+                border-radius: var(--border-radius-base);
+                object-fit: cover;
+                width: 266px;
+                height: 266px;
+            }
+            .main-content-container {
+                display: flex;
+                flex-direction: column;
+                gap: var(--spacing-2xs);
+                .heading-container {
+                    display: flex;
+                    flex-direction: row;
+                    gap: var(--spacing-sm);
+                    justify-content: space-between;
+                    align-items: flex-start;
+                    .text-container {
+                        display: flex;
+                        flex-direction: column;
+                        gap: var(--spacing-2xs);
+                        .date-container {
+                            display: flex;
+                            flex-direction: row;
+                            gap: var(--spacing-xs);
+                            align-items: center;
+                            span {
+                                color: var(--color-gray-600);
+                            }
+                        }
+                    }
+                }
+
+                .rating-container {
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    align-items: flex-start;
+                    row-gap: var(--spacing-2xs);
+                    column-gap: var(--spacing-xs);
+                }
+
+                .description {
+                    display: -webkit-box;
+                    line-clamp: 5;
+                    -webkit-line-clamp: 5;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                }
+
+                .tour-details-container {
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    align-items: center;
+                    row-gap: var(--spacing-2xs);
+                    column-gap: var(--spacing-xl);
+                    .tour-detail-container {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: var(--spacing-2xs);
+                    }
+                }
+            }
+        }
+        &:hover {
+            .tourname {
+                color: var(--color-blue-400);
+            }
+        }
+    }
+}
+
+.price-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    span {
+        &.description {
+            color: var(--color-gray-500);
+        }
+        &.price {
+            margin: 0;
+        }
+    }
+}
+
+.icon {
+    height: 20px !important;
+    width: 20px !important;
+}
+
+.mobile {
+    display: none;
+}
+
+.desktop {
+    display: block;
+}
+
+@media screen and (max-width: 768px) {
+    .cards-container {
+        .card {
+            .card-inner-container {
+                flex-direction: column;
+                .tour-image {
+                    align-self: center;
+                }
+                .main-content-container {
+                    .tour-details-container {
+                        display: flex;
+                        flex-direction: column;
+                        row-gap: var(--spacing-2xs);
+                        align-items: flex-start;
+                    }
+                }
+            }
+        }
+    }
+    .mobile {
+        display: block;
+    }
+
+    .desktop {
+        display: none;
+    }
+}

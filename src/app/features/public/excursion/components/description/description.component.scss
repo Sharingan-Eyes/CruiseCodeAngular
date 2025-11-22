@@ -1,0 +1,13 @@
+.description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    line-clamp: 4;
+    -webkit-line-clamp: 4;
+    margin-top: var(--spacing-sm);
+    &.open {
+        line-clamp: initial;
+        -webkit-line-clamp: initial;
+    }
+}

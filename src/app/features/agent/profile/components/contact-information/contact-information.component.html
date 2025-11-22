@@ -1,0 +1,279 @@
+<ng-container *ngIf="{ isPrimaryAgent: isPrimaryAgent$ | async } as config">
+    <ng-template #personalInfoSection>
+        <form [formGroup]="userInfoForm" (ngSubmit)="submitUpdateUserForm()">
+            <div class="section-container">
+                <!-- user info section - only visible to non primary contact -->
+                <h4>My Info</h4>
+                <div class="textfield-container">
+                    <label for="firstName" class="form-control-label"
+                        >First Name</label
+                    >
+                    <input
+                        formControlName="firstName"
+                        id="firstName"
+                        name="firstName"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="lastName" class="form-control-label"
+                        >Last Name</label
+                    >
+                    <input
+                        formControlName="lastName"
+                        id="lastName"
+                        name="lastName"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="email" class="form-control-label">Email</label>
+                    <input
+                        formControlName="email"
+                        id="email"
+                        name="email"
+                        type="email"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+            </div>
+            <div class="button-container">
+                <button
+                    pButton
+                    type="button"
+                    class="btn-primary-inverse"
+                    (click)="resetPassword()"
+                >
+                    Update Password
+                </button>
+                <button
+                    pButton
+                    type="submit"
+                    class="btn-primary"
+                    [disabled]="isLoading"
+                >
+                    Save Changes
+                </button>
+            </div>
+        </form>
+    </ng-template>
+    <ng-template #companyInfoInfoSection>
+        <form
+            [formGroup]="companyInfoForm"
+            (ngSubmit)="submitUpdateAgentForm()"
+        >
+            <div class="section-container">
+                <h4>Primary Contact Info</h4>
+                <div class="textfield-container">
+                    <label
+                        for="contactPersonFirstName"
+                        class="form-control-label"
+                        >First Name</label
+                    >
+                    <input
+                        formControlName="contactPersonFirstName"
+                        id="contactPersonFirstName"
+                        name="contactPersonFirstName"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label
+                        for="contactPersonLastName"
+                        class="form-control-label"
+                        >Last Name</label
+                    >
+                    <input
+                        formControlName="contactPersonLastName"
+                        id="contactPersonLastName"
+                        name="contactPersonLastName"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="email" class="form-control-label">Email</label>
+                    <input
+                        formControlName="email"
+                        id="email"
+                        name="email"
+                        type="email"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h4>Company Info</h4>
+                <div class="textfield-container">
+                    <label for="partnerName" class="form-control-label"
+                        >Company Name</label
+                    >
+                    <input
+                        formControlName="partnerName"
+                        id="partnerName"
+                        name="partnerName"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+
+                <div class="textfield-container">
+                    <label for="phoneNumber" class="form-control-label"
+                        >Phone</label
+                    >
+                    <app-phone-number
+                        [required]="true"
+                        formControlName="phoneNumber"
+                    ></app-phone-number>
+                </div>
+                <div class="textfield-container">
+                    <label for="website" class="form-control-label"
+                        >Website</label
+                    >
+                    <input
+                        formControlName="website"
+                        id="website"
+                        name="website"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+            </div>
+
+            <!-- location -->
+            <div class="section-container">
+                <div class="textfield-container">
+                    <label for="countryId" class="form-control-label"
+                        >Country</label
+                    >
+                    <p-dropdown
+                        id="countryId"
+                        [options]="countries.length > 0 ? countries : []"
+                        optionLabel="countryName"
+                        optionValue="countryId"
+                        placeholder="Select a Country"
+                        formControlName="countryId"
+                        [autoDisplayFirst]="false"
+                    >
+                    </p-dropdown>
+                </div>
+                <div class="textfield-container">
+                    <label for="stateId" class="form-control-label"
+                        >State</label
+                    >
+                    <p-dropdown
+                        id="stateId"
+                        [options]="states.length ? states : []"
+                        optionLabel="stateName"
+                        optionValue="stateId"
+                        placeholder="Select a State"
+                        formControlName="stateId"
+                        [autoDisplayFirst]="false"
+                    ></p-dropdown>
+                </div>
+                <div class="textfield-container">
+                    <label for="city" class="form-control-label">City</label>
+                    <input
+                        formControlName="city"
+                        id="city"
+                        name="city"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="address1" class="form-control-label"
+                        >Address Line</label
+                    >
+                    <input
+                        formControlName="address1"
+                        id="address1"
+                        name="address1"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="address2" class="form-control-label"
+                        >Address Line 2</label
+                    >
+                    <input
+                        formControlName="address2"
+                        id="address2"
+                        name="address2"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+                <div class="textfield-container">
+                    <label for="zipCode" class="form-control-label"
+                        >Zip Code</label
+                    >
+                    <input
+                        formControlName="zipCode"
+                        id="zipCode"
+                        name="zipCode"
+                        type="text"
+                        class="form-control form-control-custom"
+                        autocomplete="off"
+                        pInputText
+                    />
+                </div>
+            </div>
+            <ng-container *ngIf="config.isPrimaryAgent">
+                <div class="button-container">
+                    <p-button
+                        type="submit"
+                        styleClass="btn-primary"
+                        [disabled]="isLoading"
+                        >Save Changes</p-button
+                    >
+                </div>
+            </ng-container>
+        </form>
+    </ng-template>
+
+    <div class="section-container">
+        <ng-container *ngIf="config.isPrimaryAgent; else nonPrimaryAgent">
+            <ng-container
+                *ngTemplateOutlet="companyInfoInfoSection"
+            ></ng-container>
+        </ng-container>
+        <ng-template #nonPrimaryAgent>
+            <ng-container
+                *ngTemplateOutlet="personalInfoSection"
+            ></ng-container>
+            <div class="nonprimary-company-info-container">
+                <ng-container
+                    *ngTemplateOutlet="companyInfoInfoSection"
+                ></ng-container>
+            </div>
+        </ng-template>
+    </div>
+</ng-container>

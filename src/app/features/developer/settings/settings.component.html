@@ -1,0 +1,85 @@
+<ng-container
+    *ngIf="{
+        status: status$ | async,
+        generatedApiKeys: generatedApiKeys$ | async
+    } as config"
+>
+    <div class="container">
+        <h1>Settings</h1>
+        <ng-container *ngIf="testApiKeyRequest$ | async as testApiKeyRequest">
+            <h2>Test API Key</h2>
+            <ng-container *ngIf="testApiKeyRequest.accepted; else pending">
+                <div class="content-container">
+                    <p>
+                        Your request for a <b>Test API Key</b> is approved.
+                        Click the button below to generate your API Key.
+                    </p>
+                    <button
+                        pButton
+                        class="btn btn-primary"
+                        [loading]="config.status?.generateTestKey === 'loading'"
+                        (click)="generateTestApiKey()"
+                    >
+                        Generate Test API Key
+                    </button>
+                    <ng-container
+                        *ngIf="config.generatedApiKeys?.testKey as testKey"
+                    >
+                        <div class="result-container">
+                            <div class="generated-key-container">
+                                <span>{{ testKey }}</span>
+                            </div>
+                            <p class="body-s">
+                                Copy the API Key now. We don't store it and you
+                                won't be able to see it again (you can generate
+                                a new one if you lose it).
+                            </p>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+            <p-divider></p-divider>
+        </ng-container>
+        <ng-container *ngIf="prodApiKeyRequest$ | async as prodApiKeyRequest">
+            <h2>Production API Key</h2>
+            <ng-container *ngIf="prodApiKeyRequest.accepted; else pending">
+                <div class="content-container">
+                    <p>
+                        Your request for a <b>Production API Key</b> is
+                        approved. Click the button below to generate your API
+                        Key.
+                    </p>
+                    <button
+                        pButton
+                        class="btn btn-primary"
+                        [loading]="config.status?.generateProdKey === 'loading'"
+                        (click)="generateProdApiKey()"
+                    >
+                        Generate Production API Key
+                    </button>
+
+                    <ng-container
+                        *ngIf="config.generatedApiKeys?.prodKey as prodKey"
+                    >
+                        <div class="result-container">
+                            <div class="generated-key-container">
+                                <span>{{ prodKey }}</span>
+                            </div>
+                            <p class="body-s">
+                                Copy the API Key now. We don't store it and you
+                                won't be able to see it again (you can generate
+                                a new one if you lose it).
+                            </p>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </ng-container>
+        <ng-template #pending>
+            <p>
+                Your request is pending approval. You will be notified via email
+                once your request is approved.
+            </p>
+        </ng-template>
+    </div>
+</ng-container>

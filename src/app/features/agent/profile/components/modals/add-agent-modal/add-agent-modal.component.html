@@ -1,0 +1,85 @@
+<ng-container *ngIf="{ isOpen: isOpen$ | async } as data">
+    <p-dialog
+        [(visible)]="data.isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+    >
+        <ng-template pTemplate="header">
+            <h2>Add Company Agent</h2>
+        </ng-template>
+        <ng-container *ngIf="{ emailPresent: emailPresent$ | async } as data">
+            <div class="create-user-container">
+                <form [formGroup]="newAgentForm" (ngSubmit)="addAgent()">
+                    <div class="name-wrapper">
+                        <div class="name-column">
+                            <label for="firstName" class="form-control-label"
+                                >First Name</label
+                            >
+                            <input
+                                formControlName="firstName"
+                                id="firstName"
+                                name="firstName"
+                                type="text"
+                                class="form-control form-control-custom"
+                                autocomplete="off"
+                                pInputText
+                            />
+                        </div>
+                        <div class="name-column">
+                            <label for="lastName" class="form-control-label"
+                                >Last Name</label
+                            >
+                            <input
+                                formControlName="lastName"
+                                id="lastName"
+                                name="lastName"
+                                type="text"
+                                class="form-control form-control-custom"
+                                autocomplete="off"
+                                pInputText
+                            />
+                        </div>
+                    </div>
+                    <div class="email-wrapper">
+                        <label for="email" class="form-control-label"
+                            >Email</label
+                        >
+                        <input
+                            formControlName="email"
+                            id="email"
+                            name="email"
+                            type="text"
+                            class="form-control form-control-custom"
+                            autocomplete="off"
+                            pInputText
+                        />
+                    </div>
+
+                    <ng-container *ngIf="data.emailPresent">
+                        <span class="error-text">Agent Already Added</span>
+                    </ng-container>
+
+                    <div class="action-row">
+                        <button
+                            pButton
+                            class="btn-primary-inverse body"
+                            (click)="close()"
+                        >
+                            Cancel
+                        </button>
+                        <button
+                            pButton
+                            class="btn-primary body"
+                            type="submit"
+                            [disabled]="data.emailPresent"
+                        >
+                            Add User
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </ng-container>
+    </p-dialog>
+</ng-container>

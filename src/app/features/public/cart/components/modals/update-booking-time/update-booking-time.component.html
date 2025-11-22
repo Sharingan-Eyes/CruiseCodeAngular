@@ -1,0 +1,76 @@
+<ng-container *ngIf="cartItem">
+    <!-- remove confirmation -->
+    <p-dialog
+        header="Modify Activity Time?"
+        [(visible)]="isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [style]="{ width: '50vw', height: 'auto' }"
+        [breakpoints]="{ '768px': '90vw' }"
+        [draggable]="false"
+        [resizable]="false"
+    >
+        <div class="dialog-container">
+            <div class="content-container">
+                <div class="time-container">
+                    <span class="h3">{{ cartItem.tourName }}</span>
+                    <span>Select an available time for this activity</span>
+                    <ng-container
+                        *ngIf="
+                            tourTimes && tourTimes.length > 0;
+                            else noTimeAvailable
+                        "
+                    >
+                        <div class="time-options-container">
+                            <p-selectButton
+                                [options]="tourTimes"
+                                [ngModel]="selectedTime"
+                                (ngModelChange)="selectedTimeChange($event)"
+                                styleClass="options-container"
+                                optionDisabled="disabled"
+                            >
+                                <ng-template let-item>
+                                    <app-time-slot
+                                        [timeSlot]="item"
+                                        [bookedSeats]="totalParticipants"
+                                    ></app-time-slot>
+                                </ng-template>
+                            </p-selectButton>
+                        </div>
+                    </ng-container>
+                    <ng-template #noTimeAvailable>
+                        <span class="body time-empty-state">
+                            No Available Times based off criteria
+                        </span>
+                    </ng-template>
+
+                    <div class="buttons-container">
+                        <button
+                            pButton
+                            class="btn-primary-inverse"
+                            [disabled]="
+                                !selectedTime ||
+                                defaultSelectedTime?.tourInventoryId ===
+                                    selectedTime.tourInventoryId
+                            "
+                            (click)="update()"
+                        >
+                            Update
+                        </button>
+                        <button pButton class="btn-primary" (click)="close()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="image-container">
+                    <img
+                        class="product-image"
+                        [src]="cartItem.shoppingCartImagePath"
+                        [alt]="cartItem.tourName + ' Slideshow image'"
+                    />
+                </div>
+            </div>
+        </div>
+    </p-dialog>
+</ng-container>

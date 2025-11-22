@@ -1,0 +1,131 @@
+<ng-container *ngIf="tours && tours.length > 0">
+    <div class="cards-container">
+        <div *ngFor="let tour of tours">
+            <a [routerLink]="['/excursion', tour.link]">
+                <div class="card">
+                    <div class="mobile">
+                        <ng-container *ngTemplateOutlet="price"></ng-container>
+                    </div>
+                    <div class="card-inner-container">
+                        <img
+                            [src]="tour.shoppingCartImagePath"
+                            [alt]="tour.tourName"
+                            class="tour-image"
+                        />
+
+                        <div class="main-content-container">
+                            <div class="heading-container">
+                                <div class="text-container">
+                                    <div class="date-container">
+                                        <img
+                                            src="/assets/icons/ic_search_results_calendar.svg"
+                                            alt="calendar icon"
+                                            class="icon"
+                                        />
+                                        <span class="body"
+                                            >{{
+                                                tour.tourInventoryDate
+                                                    | date : 'MMM d'
+                                            }},
+                                            {{ tour.portName }}
+                                        </span>
+                                    </div>
+                                    <span class="h2 tourname">{{
+                                        tour.tourName
+                                    }}</span>
+                                </div>
+                                <div class="desktop">
+                                    <ng-container
+                                        *ngTemplateOutlet="price"
+                                    ></ng-container>
+                                </div>
+                            </div>
+
+                            <!-- rating -->
+                            <div class="rating-container">
+                                <p-rating
+                                    [ngModel]="tour.averageRating"
+                                    [cancel]="false"
+                                    [stars]="5"
+                                    [readonly]="true"
+                                >
+                                    <ng-template pTemplate="onicon">
+                                        <img
+                                            src="/assets/icons/ic_rating_filled.svg"
+                                            alt="star filled icon"
+                                            width="20px"
+                                            height="20px"
+                                        />
+                                    </ng-template>
+                                    <ng-template pTemplate="officon">
+                                        <img
+                                            src="/assets/icons/ic_rating_empty.svg"
+                                            alt="star empty icon"
+                                            width="20px"
+                                            height="20px"
+                                        />
+                                    </ng-template>
+                                </p-rating>
+                                <span class="body"
+                                    >{{ tour.totalRating }} Review{{
+                                        tour.totalRating === 1 ? '' : 's'
+                                    }}</span
+                                >
+                            </div>
+
+                            <p class="body description">
+                                {{ tour.shortDescription }}
+                            </p>
+
+                            <div class="tour-details-container">
+                                <div class="tour-detail-container">
+                                    <img
+                                        src="/assets/icons/ic_search_results_clock.svg"
+                                        alt="clock icon"
+                                        class="icon"
+                                    />
+                                    <span class="body-s"
+                                        >{{ tour.duration | slice : 0 : 2 }}
+                                        hours
+                                        {{ tour.duration | slice : 3 : 5 }} min
+                                    </span>
+                                </div>
+
+                                <div class="tour-detail-container">
+                                    <img
+                                        src="/assets/icons/ic_search_results_car.svg"
+                                        alt="car icon"
+                                        class="icon"
+                                    />
+                                    <span class="body-s">Pickup Included </span>
+                                </div>
+
+                                <div class="tour-detail-container">
+                                    <img
+                                        src="/assets/icons/ic_search_results_bars.svg"
+                                        alt="activity icon"
+                                        class="icon"
+                                    />
+                                    <span class="body-s"
+                                        >Activity Level -
+                                        {{ tour.physicalLevel }}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ng-template #price>
+                        <div class="price-container">
+                            <span class="body description">From</span>
+                            <span class="h2 price">{{
+                                tour.adultPrice
+                                    | currency : 'USD' : 'symbol' : '1.0-0'
+                            }}</span>
+                        </div>
+                    </ng-template>
+                </div>
+            </a>
+        </div>
+    </div>
+</ng-container>

@@ -1,0 +1,114 @@
+<ng-container
+    *ngIf="{
+        isActive: (isActive$ | async) === true,
+        isLoading: (isLoading$ | async) === true,
+        cancelBookingEnabled: (cancelBookingEnabled$ | async),
+        modifyBookingEnabled: (modifyBookingEnabled$ | async),
+        bookingDateIsInThePast: (bookingDateIsInThePast$ | async),
+        hasUnsavedChanges: (hasUnsavedChanges$ | async)
+    } as data"
+>
+    <div class="container">
+        <div class="outer-heading-container">
+            <div class="header-container">
+                <h1><a [routerLink]="['../']"> Bookings </a></h1>
+                <i class="pi pi-angle-right" style="font-size: 2rem"></i>
+                <h1 class="current">Manage booking</h1>
+            </div>
+
+            <div
+                class="buttons-container"
+                [class.p-disabled]="
+                    data.isActive === false ||
+                    !data.modifyBookingEnabled ||
+                    data.bookingDateIsInThePast === true
+                "
+            >
+                <ng-container *ngIf="!data.isLoading">
+                    <ng-container
+                        *ngIf="data.isActive === true; else notActive"
+                    >
+                        <ng-container *ngIf="data.cancelBookingEnabled">
+                            <button
+                                pButton
+                                class="btn-primary-inverse"
+                                (click)="cancel()"
+                            >
+                                Cancel Order
+                            </button>
+                        </ng-container>
+                        <ng-container *ngIf="data.modifyBookingEnabled">
+                            <button
+                                pButton
+                                class="btn-primary"
+                                (click)="save()"
+                            >
+                                Save Changes
+                            </button>
+                        </ng-container>
+                    </ng-container>
+                    <ng-template #notActive>
+                        <button pButton class="canceled-tag">Canceled</button>
+                    </ng-template>
+                </ng-container>
+            </div>
+        </div>
+        <div
+            [class.p-disabled]="
+                data.isActive === false ||
+                !data.modifyBookingEnabled ||
+                data.bookingDateIsInThePast === true
+            "
+        >
+            <ng-container *ngIf="tourList$ | async as tourList">
+                <div class="desktop">
+                    <app-booking-information></app-booking-information>
+                </div>
+                <app-passenger-information></app-passenger-information>
+
+                <p-divider></p-divider>
+
+                <ng-container *ngFor="let tour of tourList; let i = index">
+                    <div
+                        [class.p-disabled]="
+                            tour.bookingDetails.bookingDateIsInThePast === true
+                        "
+                    >
+                        <app-tour-card
+                            [tour]="tour"
+                            [index]="i + 1"
+                        ></app-tour-card>
+                    </div>
+                </ng-container>
+
+                <p-divider></p-divider>
+
+                <app-price-summary></app-price-summary>
+                <app-notes></app-notes>
+            </ng-container>
+        </div>
+
+        <div class="status-banner" [class.display]="data.hasUnsavedChanges">
+            <span
+                >You have unsaved changes. Make sure to save your changes before
+                you leave the page.</span
+            >
+        </div>
+    </div>
+    <div
+        class="footer-container"
+        [class.p-disabled]="
+            data.isActive === false ||
+            !data.modifyBookingEnabled ||
+            data.bookingDateIsInThePast === true
+        "
+    >
+        <app-mobile-footer></app-mobile-footer>
+    </div>
+
+    <!-- modals -->
+    <app-cancel-booking-modal></app-cancel-booking-modal>
+    <app-credit-card-info-modal></app-credit-card-info-modal>
+    <app-modify-cruise-modal></app-modify-cruise-modal>
+    <app-modify-time-modal></app-modify-time-modal>
+</ng-container>

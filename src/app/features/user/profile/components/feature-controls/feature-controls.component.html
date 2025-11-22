@@ -1,0 +1,47 @@
+<ng-container *ngIf="{ betaB2cFeatures: betaB2cFeatures$ | async } as config">
+    <ng-container
+        *ngIf="
+            config.betaB2cFeatures &&
+            (config.betaB2cFeatures | keyvalue).length > 0
+        "
+    >
+        <div class="feature-controls-container">
+            <h1>Guest Beta Features</h1>
+            <span>
+                These are features that are in active development not available
+                to the public yet. Enable them below to try them out.
+            </span>
+            <span>
+                The settings below are only saved locally, so you'll have to
+                re-enable them if you logout or login on a different device.
+            </span>
+
+            <p-divider></p-divider>
+            <div class="feature-flags-container">
+                <ng-container
+                    *ngFor="let featureFlag of betaFeaturesB2cConfig | keyvalue"
+                >
+                    <div class="feature-flag-container">
+                        <div class="text-container">
+                            <span class="body font-medium">{{
+                                featureFlag.value.name
+                            }}</span>
+                            <span class="body-m">{{
+                                featureFlag.value.description
+                            }}</span>
+                        </div>
+                        <p-inputSwitch
+                            [ngModel]="
+                                config.betaB2cFeatures[featureFlag.key] === true
+                            "
+                            (ngModelChange)="
+                                toggleFeature(featureFlag.key, $event)
+                            "
+                        >
+                        </p-inputSwitch>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>

@@ -1,0 +1,61 @@
+<div class="container">
+    <div class="header-outer-container">
+        <div class="header-container">
+            <h1 class="current">Dashboard</h1>
+        </div>
+
+        <div class="date-picker-container">
+            <app-report-date-picker
+                [(startDate)]="startDate"
+                [(endDate)]="endDate"
+                [(filterValue)]="filterValue"
+                (filterValueChange)="filterValueChange($event)"
+                (startDateChange)="startDateChange($event)"
+                (endDateChange)="endDateChange($event)"
+            ></app-report-date-picker>
+        </div>
+    </div>
+    <ng-container
+        *ngIf="{
+            dashboard: dashboardData$ | async,
+            loading: isLoading$ | async
+        } as data"
+    >
+        <div class="inner-content-container">
+            <div class="highlights-container">
+                <app-highlights
+                    [stats]="data.dashboard?.highlights"
+                    [loading]="data.loading === true"
+                ></app-highlights>
+            </div>
+
+            <div class="card-container">
+                <app-product-data
+                    [tourSalesByProductChartData]="
+                        data.dashboard?.tourSalesByProduct
+                    "
+                    [loading]="data.loading === true"
+                ></app-product-data>
+            </div>
+            <div class="card-container">
+                <app-booking-stats
+                    [bookingStats]="data.dashboard?.bookingStats"
+                    [loading]="data.loading === true"
+                ></app-booking-stats>
+            </div>
+
+            <div class="card-container">
+                <app-sales-by-day
+                    [salesByDayChartData]="data.dashboard?.salesByDay"
+                    [loading]="data.loading === true"
+                ></app-sales-by-day>
+            </div>
+            <div class="card-container">
+                <app-sales-by-month
+                    [salesByMonthChartData]="data.dashboard?.salesByMonth"
+                    [loading]="data.loading === true"
+                ></app-sales-by-month>
+            </div>
+        </div>
+    </ng-container>
+</div>

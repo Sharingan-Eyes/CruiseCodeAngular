@@ -1,0 +1,54 @@
+<div class="desktop">
+    <h5 class="filter-label margin-y-0">Data Range:</h5>
+
+    <p-calendar
+        [(ngModel)]="rangeDates"
+        selectionMode="range"
+        [readonlyInput]="false"
+        appendTo="body"
+        (onSelect)="onSelectChange()"
+        [showIcon]="true"
+        styleClass="calendar-icon"
+        dateFormat="mm/dd/yy"
+        (onInput)="onInputChange($event)"
+    >
+    </p-calendar>
+
+    <h5 class="filter-label margin-y-0">Filter Date:</h5>
+    <p-dropdown
+        (onChange)="changeDateFilter($event.value)"
+        [options]="options"
+        [(ngModel)]="filterValue"
+        [autoDisplayFirst]="false"
+        optionLabel="name"
+        optionValue="value"
+    ></p-dropdown>
+</div>
+<div class="mobile">
+    <div class="date-wrapper">
+        <div class="calendar-container">
+            <p-calendar
+                [(ngModel)]="rangeDates"
+                selectionMode="range"
+                [readonlyInput]="false"
+                placeholder="Date Range"
+                (onSelect)="onSelectChange()"
+                [showIcon]="true"
+                styleClass="calendar-icon"
+                appendTo="body"
+                dateFormat="mm/dd/yy"
+                (onInput)="onInputChange($event)"
+            ></p-calendar>
+        </div>
+        <div class="dropdown-container">
+            <p-dropdown
+                (onChange)="changeDateFilter($event.value)"
+                [options]="options"
+                [(ngModel)]="filterValue"
+                [autoDisplayFirst]="false"
+                optionLabel="name"
+                optionValue="value"
+            ></p-dropdown>
+        </div>
+    </div>
+</div>

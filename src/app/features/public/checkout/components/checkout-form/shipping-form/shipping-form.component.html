@@ -1,0 +1,105 @@
+<form [formGroup]="shippingInfo">
+    <p>
+        Are you planning to purchase a souvenir during your trip? Add an address
+        to have it shipped back to your place.
+    </p>
+    <div class="input-container">
+        <div class="info-wrapper">
+            <label for="shippingFirstName">First Name</label>
+            <input
+                formControlName="shippingFirstName"
+                id="shippingFirstName"
+                name="shippingFirstName"
+                type="text"
+                class="form-control form-control-custom"
+                autocomplete="off"
+                pInputText
+            />
+        </div>
+        <div class="info-wrapper">
+            <label for="shippingLastName">Last Name</label>
+            <input
+                formControlName="shippingLastName"
+                id="shippingLastName"
+                name="shippingLastName"
+                type="text"
+                class="form-control form-control-custom"
+                autocomplete="off"
+                pInputText
+            />
+        </div>
+        <div class="info-wrapper full-width">
+            <label for="shippingAddress">Address</label>
+            <input
+                formControlName="shippingAddress"
+                id="shippingAddress"
+                name="shippingAddress"
+                type="text"
+                class="form-control form-control-custom"
+                autocomplete="off"
+                pInputText
+            />
+        </div>
+        <div class="info-wrapper">
+            <label for="shippingCity">City</label>
+            <input
+                formControlName="shippingCity"
+                id="shippingCity"
+                name="shippingCity"
+                type="text"
+                class="form-control form-control-custom"
+                autocomplete="off"
+                pInputText
+            />
+        </div>
+        <div class="info-wrapper">
+            <label for="shippingZipCode">Zip Code</label>
+            <input
+                formControlName="shippingZipCode"
+                id="shippingZipCode"
+                name="shippingZipCode"
+                type="text"
+                class="form-control form-control-custom"
+                autocomplete="off"
+                pInputText
+            />
+        </div>
+    </div>
+    <div class="input-container country-spacing">
+        <div class="info-wrapper">
+            <label for="country">Country</label>
+            <p-dropdown
+                #countryDropdown
+                id="countryId"
+                [options]="countries.length > 0 ? countries : []"
+                optionLabel="countryName"
+                optionValue="countryId"
+                formControlName="countryId"
+                placeholder="Select a Country"
+                [autoDisplayFirst]="false"
+                (onChange)="countryChange()"
+            >
+            </p-dropdown>
+        </div>
+        <div class="info-wrapper">
+            <label for="state">State</label>
+            <p-dropdown
+                #stateDropdown
+                id="state"
+                [options]="states.length ? states : []"
+                optionLabel="stateName"
+                optionValue="stateId"
+                placeholder="Select a State"
+                formControlName="stateId"
+                [autoDisplayFirst]="false"
+            ></p-dropdown>
+        </div>
+    </div>
+
+    <div class="buttons-container">
+        <button pButton class="btn-primary-inverse" (click)="addLater()">
+            Add Later
+        </button>
+        <button pButton class="btn-primary" (click)="next()">Next</button>
+    </div>
+</form>

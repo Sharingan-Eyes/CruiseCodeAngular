@@ -1,0 +1,39 @@
+// For overwriting specific class/properties that are applied globally
+
+.p-button:enabled:hover {
+    color: var(--color-white);
+    background: var(--color-blue-700);
+    border: var(--color-blue-700);
+}
+
+.p-datatable .p-sortable-column.p-highlight {
+    color: var(--color-blue-500) !important;
+}
+
+.p-datatable .p-datatable-thead > tr > th {
+    color: var(--color-blue-500) !important;
+}
+
+.p-datatable .p-sortable-column .p-sortable-column-icon {
+    max-height: var(--spacing-xs);
+    color: var(--color-blue-500) !important;
+    margin-left: var(--gap-xs);
+}
+
+.p-inputswitch.p-inputswitch-checked:not(.p-disabled):hover
+    .p-inputswitch-slider {
+    background: var(--color-blue-300) !important;
+}
+
+.p-button:focus {
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--color-blue-500),
+        0 1px 2px 0 black;
+}
+
+.p-dropdown:not(.p-disabled):hover {
+    border-color: var(--color-blue-500) !important;
+}
+
+.p-badge {
+    background: var(--color-blue-500);
+}

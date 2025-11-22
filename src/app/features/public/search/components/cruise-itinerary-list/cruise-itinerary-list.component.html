@@ -1,0 +1,47 @@
+<!-- itineraries -->
+<div *ngIf="itineraries && itineraries.length > 0">
+    <ng-container *ngIf="renderListbox">
+        <p-listbox
+            #listBox
+            [options]="itineraries"
+            (onChange)="onSelectItinerary($event)"
+        >
+            <ng-template pTemplate="header">
+                <div class="cruise-header-container">
+                    <h2>Your Itinerary</h2>
+                    <h4>{{ shipName }}</h4>
+                </div>
+            </ng-template>
+            <ng-template let-events pTemplate="item">
+                <div class="item-container">
+                    <div class="main-content-container">
+                        <ng-container *ngIf="events.departureDate">
+                            <p-tag>
+                                {{
+                                    events.departureDate | date : 'mediumDate'
+                                }}</p-tag
+                            >
+                        </ng-container>
+                        <div class="ship-name-container">
+                            <span class="h4">{{ events.shipName }}</span>
+                            <img
+                                src="/assets/icons/ic_search_boat.svg"
+                                alt="Cruise Ship"
+                            />
+                        </div>
+                    </div>
+                    <div class="time-container">
+                        <span class="body-m"
+                            >Arrive:
+                            {{ events.arrivalDate | date : 'shortTime' }}</span
+                        >
+                        <span class="body-m">
+                            Depart:
+                            {{ events.departureDate | date : 'shortTime' }}
+                        </span>
+                    </div>
+                </div>
+            </ng-template>
+        </p-listbox>
+    </ng-container>
+</div>

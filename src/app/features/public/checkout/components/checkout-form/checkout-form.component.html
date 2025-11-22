@@ -1,0 +1,74 @@
+<p-accordion
+    expandIcon="none"
+    collapseIcon="none"
+    [activeIndex]="activeIndex$ | async"
+    (activeIndexChange)="tabIndexChange($event)"
+>
+    <p-accordionTab>
+        <ng-template pTemplate="header">
+            <div class="accordion-header">
+                <div class="contact-header-container">
+                    <div class="header-text-container">
+                        <img src="/assets/icons/ic_checkout_1.svg" />
+                        <h1 class="margin-y-0">Primary Contact</h1>
+                    </div>
+                    <div *ngIf="!(isLoggedIn$ | async)">
+                        <p class="margin-y-0 body-xl">
+                            Have an account?
+                            <span
+                                class="h5 text-decoration-underline log-in"
+                                (click)="login()"
+                                >Log In</span
+                            >
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+            <app-contact-form></app-contact-form>
+        </ng-template>
+    </p-accordionTab>
+
+    <p-accordionTab>
+        <ng-template pTemplate="header">
+            <div class="accordion-header">
+                <div class="header-text-container">
+                    <img src="/assets/icons/ic_checkout_2.svg" />
+                    <h1 class="margin-y-0">Shipping Address</h1>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+            <app-shipping-form></app-shipping-form>
+        </ng-template>
+    </p-accordionTab>
+    <p-accordionTab>
+        <ng-template pTemplate="header">
+            <div class="accordion-header">
+                <div class="payment-container">
+                    <div class="header-text-container">
+                        <img src="/assets/icons/ic_checkout_3.svg" />
+                        <ng-container
+                            *ngIf="
+                                (isAgent$ | async) === true &&
+                                    (allowInvoice$ | async) === true;
+                                else creditInvoice
+                            "
+                            ><h1 class="margin-y-0">Payment</h1></ng-container
+                        >
+                        <ng-template #creditInvoice
+                            ><h1 class="margin-y-0">
+                                Pay with Credit Card
+                            </h1></ng-template
+                        >
+                    </div>
+                    <app-credit-card-icons></app-credit-card-icons>
+                </div>
+            </div>
+        </ng-template>
+        <ng-template pTemplate="content">
+            <app-payment-form></app-payment-form>
+        </ng-template>
+    </p-accordionTab>
+</p-accordion>

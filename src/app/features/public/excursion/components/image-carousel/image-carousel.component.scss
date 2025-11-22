@@ -1,0 +1,10 @@
+.carousel-container {
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    overflow: hidden;
+    img {
+        height: 500px;
+        width: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}

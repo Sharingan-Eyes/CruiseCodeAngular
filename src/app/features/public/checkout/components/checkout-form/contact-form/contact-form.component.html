@@ -1,0 +1,157 @@
+<ng-container
+    *ngIf="{
+        isLoggedIn: isLoggedIn$ | async,
+        isAgent: isAgent$ | async
+    } as config"
+>
+    <form [formGroup]="contactInfo">
+        <div class="input-container">
+            <div class="info-wrapper">
+                <label for="firstName" class="form-control-label">
+                    <ng-container *ngIf="config.isAgent; else firstNameLabel">
+                        Guest First Name
+                    </ng-container>
+                    <ng-template #firstNameLabel> First Name </ng-template>
+                </label>
+                <input
+                    formControlName="firstName"
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    autocomplete="off"
+                    pInputText
+                />
+            </div>
+            <div class="info-wrapper">
+                <label for="lastName" class="form-control-label">
+                    <ng-container *ngIf="config.isAgent; else lastNameLabel">
+                        Guest Last Name
+                    </ng-container>
+                    <ng-template #lastNameLabel> Last Name </ng-template>
+                </label>
+                <input
+                    formControlName="lastName"
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    autocomplete="off"
+                    pInputText
+                />
+            </div>
+            <ng-container *ngIf="config.isLoggedIn; else notLoggedIn">
+                <div class="info-wrapper full-width">
+                    <label for="email" class="form-control-label">
+                        <ng-container *ngIf="config.isAgent; else emailLabel">
+                            Guest Email
+                        </ng-container>
+                        <ng-template #emailLabel> Email </ng-template>
+                    </label>
+                    <input
+                        formControlName="email"
+                        id="email"
+                        name="email"
+                        type="text"
+                        class="full-width"
+                        autocomplete="off"
+                        pInputText
+                        tooltipPosition="bottom"
+                        [pTooltip]="
+                            !config.isAgent
+                                ? 'Email can only be edited after the booking has been made'
+                                : ''
+                        "
+                    />
+                </div>
+            </ng-container>
+            <ng-template #notLoggedIn>
+                <div class="info-wrapper full-width">
+                    <label for="email" class="form-control-label">Email</label>
+                    <span class="full-width">
+                        <input
+                            formControlName="email"
+                            id="email"
+                            name="email"
+                            type="text"
+                            class="full-width"
+                            autocomplete="off"
+                            pInputText
+                        />
+                    </span>
+                </div>
+                <div class="info-wrapper full-width">
+                    <label for="emailConfirm" class="form-control-label"
+                        >Confirm Email</label
+                    >
+                    <input
+                        formControlName="emailConfirm"
+                        id="emailConfirm"
+                        name="emailConfirm"
+                        type="text"
+                        autocomplete="off"
+                        pInputText
+                    />
+                    <div *ngIf="userExists">
+                        <span class="body-m">
+                            This email is already associated with an account.
+                            Click
+                            <span (click)="login()" class="link">here</span> to
+                            login.
+                        </span>
+                    </div>
+                </div>
+            </ng-template>
+
+            <div class="info-wrapper">
+                <label for="primaryPhoneNumber" class="form-control-label">
+                    <ng-container
+                        *ngIf="config.isAgent; else primaryPhoneNumberLabel"
+                    >
+                        Guest Primary Phone Number
+                    </ng-container>
+                    <ng-template #primaryPhoneNumberLabel>
+                        Primary Phone Number
+                    </ng-template></label
+                >
+                <app-phone-number
+                    [required]="true"
+                    formControlName="primaryPhoneNumber"
+                ></app-phone-number>
+            </div>
+            <div class="info-wrapper">
+                <label for="secondaryPhoneNumber" class="form-control-label">
+                    <ng-container
+                        *ngIf="config.isAgent; else secondaryPhoneNumberLabel"
+                    >
+                        Guest Secondary Phone Number
+                    </ng-container>
+                    <ng-template #secondaryPhoneNumberLabel>
+                        Secondary Phone Number
+                    </ng-template></label
+                >
+                <app-phone-number
+                    formControlName="secondaryPhoneNumber"
+                ></app-phone-number>
+            </div>
+            <div class="info-wrapper full-width">
+                <label for="requests" class="form-control-label"
+                    >Special Notes or Requirements</label
+                >
+                <textarea
+                    formControlName="requests"
+                    id="requests"
+                    name="requests"
+                    type="text"
+                    autocomplete="off"
+                    pInputTextarea
+                >
+                </textarea>
+                <span class="body-s">
+                    Please enter any special instructions on how we can assist
+                    you and/or your party (ie. birthday party plans,
+                    accommodations for guests with disabilities, etc.).
+                </span>
+            </div>
+            <button pButton class="btn-primary" (click)="next()">Next</button>
+        </div>
+    </form>
+</ng-container>

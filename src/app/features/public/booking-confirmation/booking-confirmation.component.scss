@@ -1,0 +1,145 @@
+.confirmation-container {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 80px); // account for header height
+    gap: var(--spacing-xs);
+    background-color: var(--color-white);
+
+    .banner-container {
+        background-color: var(--color-blue-500);
+        padding: var(--spacing-l) calc(2 * var(--spacing-2xl));
+        color: var(--color-white);
+        p {
+            margin: var(--spacing-sm) 0 var(--spacing-xs) 0;
+        }
+        .resend-email-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--spacing-3xs);
+            button {
+                text-decoration: underline;
+                font-weight: var(--font-weight-semibold);
+                color: var(--color-white);
+                outline: none;
+                border: none;
+                padding: 0;
+                background-color: transparent;
+                cursor: pointer;
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: default;
+                }
+            }
+        }
+    }
+    .content-container {
+        padding: var(--spacing-md) calc(2 * var(--spacing-2xl));
+        .booking-cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+
+            .booking-card {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: var(--spacing-md);
+                padding: var(--spacing-sm);
+                background-color: var(--color-gray-100);
+                border-radius: var(--border-radius-lg);
+                .text-container {
+                    flex-grow: 1;
+                    flex-shrink: 1;
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing-2xs);
+                    h4 {
+                        margin: 0;
+                    }
+                    .details-container {
+                        display: flex;
+                        flex-direction: row;
+                        gap: var(--spacing-xs);
+                        align-items: center;
+                    }
+                }
+                img {
+                    &.tour-img {
+                        width: 200px;
+                        height: 200px;
+                        border-radius: var(--border-radius-lg);
+                        object-fit: cover;
+                    }
+                }
+            }
+            .logistics-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: var(--spacing-2xs);
+                .qrcode-img {
+                    width: 180px;
+                    height: 180px;
+                    object-fit: contain;
+                    border-radius: var(--border-radius-lg);
+                }
+                .alaskax-img {
+                    width: 100px;
+                    height: auto;
+                    object-fit: contain;
+                }
+            }
+        }
+    }
+
+    .additional-info-container {
+        margin-top: var(--spacing-md);
+    }
+    .thanks-container {
+        margin-top: var(--spacing-md);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .confirmation-container {
+        .banner-container {
+            background-color: var(--color-blue-500);
+            padding: var(--spacing-l);
+            color: var(--color-white);
+            p {
+                margin: var(--spacing-sm) 0 var(--spacing-xs) 0;
+            }
+            button {
+                text-decoration: underline;
+                font-weight: var(--font-weight-semibold);
+                color: var(--color-white);
+                outline: none;
+                border: none;
+                padding: 0;
+                background-color: transparent;
+            }
+        }
+        .content-container {
+            padding: var(--spacing-md) var(--spacing-l);
+            .booking-cards-container {
+                .booking-card {
+                    flex-direction: column;
+                    align-items: center;
+                    img {
+                        &.tour-img {
+                            width: 200px;
+                            height: 200px;
+                            border-radius: var(--border-radius-lg);
+                            object-fit: cover;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

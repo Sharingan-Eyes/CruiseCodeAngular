@@ -1,0 +1,54 @@
+<ng-container *ngIf="details">
+    <div class="section-container">
+        <div class="section-header-container">
+            <img
+                src="/assets/icons/ic_excursion_restriction.svg"
+                alt="Cancel icon"
+            />
+            <h4>Restrictions/Cancellations</h4>
+        </div>
+        <ul>
+            <li class="body">
+                This tour service is 100% refundable up until 7 days prior to
+                departure time at which point it will be eligible for a 50%
+                refund until 24 hours prior to departure, at which point it is
+                non-refundable.
+            </li>
+            <li class="body" *ngIf="details.isLiabilityReleaseRequired">
+                Tour Liability Release:
+                {{
+                    details.isLiabilityReleaseRequired
+                        ? 'Required'
+                        : 'Not Required'
+                }}
+            </li>
+            <li class="body" *ngIf="details.isParticipantCannotBePregnant">
+                {{
+                    details.isParticipantCannotBePregnant
+                        ? 'Can NOT be pregnant'
+                        : 'Can be pregnant'
+                }}
+            </li>
+            <li class="body" *ngIf="details.isParticipantCannotHaveaBackInjury">
+                {{
+                    details.isParticipantCannotHaveaBackInjury
+                        ? 'Can NOT have back injuries'
+                        : 'Can have back injuries'
+                }}
+            </li>
+            <li class="body" *ngIf="details.minWeight > 0">
+                Minimum Weight: {{ details.minWeight }} lbs
+            </li>
+            <li class="body" *ngIf="details.maxWeight !== 0">
+                Maximum Weight: {{ details.maxWeight }} lbs
+            </li>
+            <li class="body" *ngIf="details.minAge !== 0">
+                Minimum Age: {{ details.minAge }}
+            </li>
+            <li class="body" *ngIf="details.minHeight > 0">
+                Minimum Height:
+                {{ details.minHeight | inchFeet }}
+            </li>
+        </ul>
+    </div>
+</ng-container>

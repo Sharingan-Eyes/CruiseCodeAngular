@@ -1,0 +1,52 @@
+.products-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    .products-header-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-2xs);
+        h2 {
+            margin: 0;
+        }
+    }
+    .supplier-info-container {
+        display: flex;
+        flex-direction: column;
+        padding-bottom: var(--spacing-sm);
+        .supplier-contact-info {
+            h4 {
+                margin: 0;
+            }
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: var(--spacing-xs);
+            padding: var(--spacing-sm);
+            background-color: var(--color-white);
+            border: 1px solid var(--color-blue-100);
+            border-radius: var(--border-radius-base);
+        }
+    }
+    .product-container {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-xs);
+        .product-header-container {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+            width: 100%;
+            gap: var(--spacing-sm);
+        }
+        span {
+            line-height: var(--line-height-heading-xl);
+        }
+    }
+    p-divider {
+        align-self: stretch;
+    }
+}

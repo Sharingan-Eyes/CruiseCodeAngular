@@ -1,0 +1,124 @@
+<ng-container
+    *ngIf="{ isOpen: isOpen$ | async, context: context$ | async } as data"
+>
+    <p-dialog
+        [(visible)]="data.isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [draggable]="false"
+        [resizable]="false"
+    >
+        <ng-template pTemplate="header">
+            <h2>Dock Assignment</h2>
+        </ng-template>
+        <ng-container
+            *ngIf="data.context && (editPrivilege$ | async) as editPrivilege"
+        >
+            <div class="dock-container">
+                <div class="dock-column">
+                    <div class="textfield-container">
+                        <label class="form-control-label">Ship Name</label>
+                        <input
+                            id="contactPersonFirstName"
+                            name="contactPersonFirstName"
+                            type="text"
+                            class="form-control form-control-custom p-disabled"
+                            autocomplete="off"
+                            pInputText
+                            [(ngModel)]="data.context.shipName"
+                        />
+                    </div>
+                </div>
+                <div class="dock-column">
+                    <div class="textfield-container">
+                        <label class="form-control-label">Port Name</label>
+                        <input
+                            id="contactPersonFirstName"
+                            name="contactPersonFirstName"
+                            type="text"
+                            class="form-control form-control-custom p-disabled"
+                            autocomplete="off"
+                            pInputText
+                            value="Skagway, Alaska"
+                        />
+                    </div>
+                </div>
+
+                <div class="dock-column">
+                    <div class="textfield-container">
+                        <label class="form-control-label">Date</label>
+                        <input
+                            id="contactPersonFirstName"
+                            name="contactPersonFirstName"
+                            type="text"
+                            class="form-control form-control-custom p-disabled"
+                            autocomplete="off"
+                            pInputText
+                            [(ngModel)]="data.context.assignmentDate"
+                        />
+                    </div>
+
+                    <div class="textfield-container">
+                        <label class="form-control-label" for="time"
+                            >Time</label
+                        >
+                        <input
+                            id="time"
+                            name="time"
+                            type="text"
+                            class="form-control form-control-custom p-disabled"
+                            autocomplete="off"
+                            pInputText
+                            [(ngModel)]="data.context.time"
+                        />
+                    </div>
+                </div>
+                <ng-container
+                    *ngIf="
+                        editPrivilege.isInhouseAgent ||
+                        editPrivilege.isAdmin ||
+                        editPrivilege.isEmployee
+                    "
+                >
+                    <div class="dock-column full-width">
+                        <div class="textfield-container">
+                            <label class="form-control-label"
+                                >Select Dock</label
+                            >
+                            <ng-container *ngIf="docks$ | async as docks">
+                                <form
+                                    [formGroup]="dockAssignmemtDetails"
+                                    (ngSubmit)="
+                                        updateDtdAssignment(data.context)
+                                    "
+                                >
+                                    <p-dropdown
+                                        formControlName="dockId"
+                                        id="dockId"
+                                        [options]="docks"
+                                        optionLabel="label"
+                                        optionValue="dockId"
+                                        placeholder="Select a Dock"
+                                        [autoDisplayFirst]="false"
+                                        appendTo="body"
+                                        [disabled]="editPrivilege.isEmployee"
+                                    >
+                                    </p-dropdown>
+                                </form>
+                            </ng-container>
+                        </div>
+                    </div>
+                    <div class="dock-column full-width">
+                        <button
+                            pButton
+                            class="btn-primary"
+                            (click)="updateDtdAssignment(data.context)"
+                        >
+                            Save Dock
+                        </button>
+                    </div>
+                </ng-container>
+            </div>
+        </ng-container>
+    </p-dialog>
+</ng-container>

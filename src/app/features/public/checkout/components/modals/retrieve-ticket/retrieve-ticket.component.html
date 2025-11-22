@@ -1,0 +1,100 @@
+<p-dialog
+    header=""
+    [(visible)]="isOpen"
+    (onHide)="close()"
+    [modal]="true"
+    [style]="{ width: '60vw', height: 'auto' }"
+    [breakpoints]="{ '768px': '90vw' }"
+    [draggable]="false"
+    [resizable]="false"
+    [dismissableMask]="false"
+    [closeOnEscape]="false"
+    [closable]="false"
+    styleClass="password-dialog"
+>
+    <div class="dialog-container">
+        <div class="password-container">
+            <span class="h3"> Your booking is confirmed! </span>
+            <span class="h4">
+                If you would like to create an account so that you can manage
+                your booking, please create a password.
+            </span>
+            <p-divider></p-divider>
+            <form [formGroup]="accountPassword" (ngSubmit)="submit()">
+                <p-password
+                    formControlName="password"
+                    [toggleMask]="true"
+                    [maxLength]="64"
+                    styleClass="password-input"
+                    [feedback]="false"
+                ></p-password>
+                <p-password
+                    formControlName="passwordRetype"
+                    [toggleMask]="true"
+                    [maxLength]="64"
+                    styleClass="password-input"
+                    [feedback]="false"
+                ></p-password>
+                <ng-container
+                    *ngIf="accountPassword.errors?.['passwordMismatch'] && accountPassword.controls.password.dirty && accountPassword.controls.passwordRetype.dirty"
+                >
+                    <span class="error-text body-m">
+                        Passwords do not match
+                    </span>
+                </ng-container>
+
+                <div class="password-requirements-container">
+                    <span>Password must contain:</span>
+                    <ul>
+                        <li
+                            [class.valid]="
+                                passwordValidationPromptMapping.lengthCheck ===
+                                true
+                            "
+                        >
+                            At least 8 characters
+                        </li>
+
+                        <li
+                            [class.valid]="
+                                passwordValidationPromptMapping.uppercaseCheck ===
+                                true
+                            "
+                        >
+                            At least one uppercase letter
+                        </li>
+                        <li
+                            [class.valid]="
+                                passwordValidationPromptMapping.digitCheck ===
+                                true
+                            "
+                        >
+                            At least one digit
+                        </li>
+                        <li
+                            [class.valid]="
+                                passwordValidationPromptMapping.specialCharactersCheck ===
+                                true
+                            "
+                        >
+                            At least one of special characters
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="button-row">
+                    <button pButton class="btn-primary" type="submit">
+                        Sign Up
+                    </button>
+                    <button
+                        pButton
+                        class="primary-inverse-button"
+                        (click)="close()"
+                    >
+                        No thanks, just show me my booking
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</p-dialog>

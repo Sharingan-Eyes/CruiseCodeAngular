@@ -1,0 +1,161 @@
+<ng-container *ngIf="bookings$ | async as bookings">
+    <ng-container *ngIf="bookings && bookings.length > 0">
+        <div class="confirmation-container">
+            <div class="banner-container">
+                <h2>
+                    You are all set for the excursion of a lifetime. Thank You
+                    For Your Order
+                </h2>
+                <p class="body2">
+                    We’ve sent a receipt along with your ticket details to
+                    {{ bookingEmail$ | async }}
+                </p>
+                <div class="resend-email-container">
+                    <button
+                        class="body2"
+                        [disabled]="resendEmailIsLoading"
+                        (click)="resendEmail()"
+                    >
+                        Resend Email
+                    </button>
+                    <span
+                        class="body-s confirmed"
+                        *ngIf="resendEmailSuccessMessage"
+                    >
+                        {{ resendEmailSuccessMessage }}
+                    </span>
+                </div>
+            </div>
+            <div class="content-container">
+                <h5>
+                    Order ID: {{ reservationBookingId || '' | slice : -12 }}
+                </h5>
+                <div class="booking-cards-container">
+                    <ng-container *ngFor="let booking of bookings">
+                        <div class="booking-card">
+                            <img
+                                [src]="booking.shoppingCartImagePath"
+                                class="tour-img"
+                                [alt]="booking.tourName"
+                            />
+
+                            <div class="text-container">
+                                <h4>{{ booking.tourName }}</h4>
+                                <span
+                                    >Booking Number:
+                                    {{ booking.bookingnumber }}</span
+                                >
+                                <div class="details-container">
+                                    <img
+                                        src="/assets/icons/ic_confirmation_calendar.svg"
+                                        alt="Calendar icon"
+                                    />
+                                    <span
+                                        >{{
+                                            booking.bookingDate
+                                                | date : 'MMMM d, y'
+                                        }},
+                                        <ng-container
+                                            *ngIf="booking.tourInventoryTime"
+                                        >
+                                            {{
+                                                booking.tourInventoryTime
+                                                    | timeFormat
+                                            }}
+                                        </ng-container>
+                                    </span>
+                                </div>
+                                <div class="details-container">
+                                    <img
+                                        src="/assets/icons/ic_confirmation_users.svg"
+                                        alt="Users icon"
+                                    />
+                                    <span>
+                                        <ng-container
+                                            *ngIf="booking.bookingAdults"
+                                        >
+                                            {{ booking.bookingAdults }} adults
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="booking.bookingChildren > 0"
+                                        >
+                                            {{ booking.bookingChildren }}
+                                            child(ren)
+                                        </ng-container>
+                                        <ng-container
+                                            *ngIf="booking.bookingInfants > 0"
+                                        >
+                                            {{ booking.bookingInfants }} infants
+                                        </ng-container>
+                                    </span>
+                                </div>
+                                <div class="details-container">
+                                    <img
+                                        src="/assets/icons/ic_confirmation_star.svg"
+                                        alt="Star icon"
+                                    />
+                                    <span
+                                        >{{ booking.leadFirstName }}
+                                        {{ booking.leadLastName }}</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="logistics-container">
+                                <img
+                                    [src]="booking.qrcode"
+                                    class="qrcode-img"
+                                />
+                                <img
+                                    src="https://www.alaskax.com/img/Alaskaexcursion.svg"
+                                    class="alaskax-img"
+                                    alt="AlaskaX"
+                                />
+                            </div>
+                        </div>
+                    </ng-container>
+
+                    <div class="additional-info-container">
+                        <h2>Information for Day of Tour</h2>
+                        <p>
+                            Please arrive to your pick up location about 15
+                            minutes prior to the scheduled departure time. Look
+                            for one of our guest service agents wearing green
+                            and holding a sign with your tour name on it. If you
+                            have selected your ship a a pick up location, we
+                            will meet you at the end of the pier where your ship
+                            is docked. If you have selected one of the in town
+                            pick up locations, we will meet you at that spot.
+                        </p>
+                        <p>
+                            No tickets or other paperwork are need to check in
+                            for the tour. We will check you in with the last
+                            name on the reservation. We recommend that you dress
+                            in layers and wear good walking shoes for your
+                            excursion. Don't forget a camera!
+                        </p>
+                    </div>
+
+                    <div class="thanks-container">
+                        <h3>
+                            Thank you for choosing us! We look forward to
+                            meeting you.
+                        </h3>
+                        <p>
+                            To manage your booking, please log in at
+                            <a [routerLink]="['/']" class="link"
+                                >CruiseCode.com</a
+                            >
+                            or email us at
+                            <a
+                                href="mailto:service@CruiseCode.com"
+                                target="_top"
+                                class="link"
+                                >service@CruiseCode.com</a
+                            >
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>

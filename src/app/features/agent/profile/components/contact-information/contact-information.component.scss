@@ -1,0 +1,48 @@
+form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    .section-container {
+        display: flex;
+        flex-direction: row;
+        gap: var(--spacing-xs);
+        flex-wrap: wrap;
+        h4 {
+            width: 100%;
+            margin: 0;
+        }
+        .textfield-container {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            width: calc(33% - var(--spacing-2xs));
+            min-width: fit-content;
+            gap: var(--spacing-2xs);
+        }
+    }
+    .button-container {
+        display: flex;
+        align-self: flex-end;
+        gap: var(--spacing-2xs);
+    }
+}
+
+.nonprimary-company-info-container {
+    margin-top: var(--spacing-sm);
+}
+
+@media (max-width: 1024px) {
+    form {
+        .section-container {
+            .textfield-container {
+                width: 100%;
+            }
+        }
+    }
+}
+
+::ng-deep .p-dropdown {
+    border: 1px solid var(--gray-500);
+    width: 100%;
+    max-width: 100% !important;
+}

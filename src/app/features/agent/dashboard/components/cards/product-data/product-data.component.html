@@ -1,0 +1,23 @@
+<div class="card">
+    <div class="card-header">
+        <img
+            src="/assets/icons/ic_agent_dashboard_company_data.svg"
+            alt="Company Data Icon"
+        />
+        <h2>Product Data</h2>
+    </div>
+    <div class="card-body">
+        <ng-container *ngIf="tourSalesByProductChartData; else noData">
+            <app-pie-chart
+                [chartData]="tourSalesByProductChartData"
+            ></app-pie-chart>
+        </ng-container>
+        <ng-template #noData>
+            <ng-container *ngIf="!loading">
+                <div class="empty-state">
+                    <span class="h4">No Data</span>
+                </div>
+            </ng-container>
+        </ng-template>
+    </div>
+</div>

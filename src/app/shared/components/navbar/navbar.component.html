@@ -1,0 +1,183 @@
+<nav class="navbar-container">
+    <ng-container *ngIf="displayMenuButton">
+        <div class="mobile">
+            <p-button
+                styleClass="p-button-sm btn-gray"
+                (click)="onMenuButtonClick()"
+            >
+                <i class="pi pi-bars" style="font-size: 1rem"></i>
+            </p-button>
+        </div>
+    </ng-container>
+
+    <!-- logo -->
+    <a [routerLink]="['/']">
+        <img class="logo" [src]="headerLogo" alt="CruiseCode Logo" />
+    </a>
+
+    <!-- links -->
+    <div class="links-container desktop">
+        <ng-container *ngIf="user$ | async as user; else loggedOut">
+            <ng-container
+                *ngIf="{
+                    isAgent: isAgent$ | async,
+                    isAdmin: isAdmin$ | async,
+                    isUser: isUser$ | async,
+                    agent: agent$ | async
+                } as role"
+            >
+                <!-- b2c users -->
+                <ng-container
+                    *ngIf="!role.isAgent && !role.isAdmin && role.isUser"
+                >
+                    <a [routerLink]="['/user']">
+                        <button class="btn-primary-inverse p-button-sm" pButton>
+                            <div class="button-inner-container">
+                                <img
+                                    src="/assets/icons/ic_nav_home.svg"
+                                    alt="home icon"
+                                />
+                                <span>Dashboard</span>
+                            </div>
+                        </button>
+                    </a>
+                </ng-container>
+
+                <!-- agent/admin users -->
+                <ng-container *ngIf="role.isAgent || role.isAdmin">
+                    <a [routerLink]="['/agent']">
+                        <button class="btn-primary-inverse p-button-sm" pButton>
+                            <div class="button-inner-container">
+                                <img
+                                    src="/assets/icons/ic_nav_home.svg"
+                                    alt="home icon"
+                                />
+                                <span>Dashboard</span>
+                            </div>
+                        </button>
+                    </a>
+                </ng-container>
+
+                <p-divider layout="vertical"></p-divider>
+
+                <p-button
+                    styleClass="btn-primary-inverse p-button-sm"
+                    (click)="logout()"
+                >
+                    <div class="button-inner-container">
+                        <img
+                            src="/assets/icons/ic_nav_logout.svg"
+                            alt="logout icon"
+                        />
+                        <span>Log Out</span>
+                    </div>
+                </p-button>
+
+                <p-divider layout="vertical"></p-divider>
+
+                <ng-container
+                    *ngIf="!role.isAgent && !role.isAdmin && role.isUser"
+                >
+                    <a
+                        class="user-info-container btn"
+                        [routerLink]="['/user/profile']"
+                    >
+                        <ng-container
+                            *ngTemplateOutlet="userInformation"
+                        ></ng-container>
+                    </a>
+                </ng-container>
+                <ng-container *ngIf="role.isAgent || role.isAdmin">
+                    <a
+                        class="user-info-container btn"
+                        [routerLink]="['/agent/profile']"
+                    >
+                        <ng-container
+                            *ngTemplateOutlet="userInformation"
+                        ></ng-container>
+                    </a>
+                </ng-container>
+                <ng-container
+                    *ngIf="!role.isAgent && !role.isAdmin && !role.isUser"
+                >
+                    <div class="user-info-container btn">
+                        <ng-container
+                            *ngTemplateOutlet="userInformation"
+                        ></ng-container>
+                    </div>
+                </ng-container>
+                <ng-template #userInformation>
+                    <div class="avatar-container">
+                        <img
+                            src="/assets/icons/ic_nav_account.svg"
+                            alt="user icon"
+                        />
+                    </div>
+                    <div class="text-container">
+                        <ng-container *ngIf="user$ | async as user">
+                            <span class="name">{{ user.displayName }}</span>
+                            <ng-container *ngIf="role.isAgent && role.agent">
+                                <span class="description">{{
+                                    role.agent.uniqueName || ''
+                                }}</span>
+                            </ng-container>
+                            <ng-template #userEmail>
+                                <span class="description">{{
+                                    user.email || ''
+                                }}</span>
+                            </ng-template>
+                        </ng-container>
+                    </div>
+                </ng-template>
+            </ng-container>
+        </ng-container>
+        <ng-container *ngIf="displayCartButton">
+            <p-divider layout="vertical"></p-divider>
+            <a [routerLink]="['/cart']">
+                <button pButton class="p-button-text p-button-sm">
+                    <div class="cart-button-inner-container">
+                        <img
+                            src="/assets/icons/ic_nav_cart.svg"
+                            alt="cart icon"
+                        />
+                        <ng-container *ngIf="cartItemsCount$ | async as count">
+                            <div class="badge-container">
+                                <p-badge [value]="'' + count"></p-badge>
+                            </div>
+                        </ng-container>
+                    </div>
+                </button>
+            </a>
+        </ng-container>
+    </div>
+
+    <div class="mobile">
+        <ng-container *ngIf="mobileMenu$ | async as mobileMenu">
+            <p-button
+                styleClass="p-button-text p-button-sm padding-0 p-button-rounded"
+                (click)="menu.toggle($event)"
+            >
+                <div class="avatar-container">
+                    <img
+                        src="/assets/icons/ic_nav_account.svg"
+                        alt="user icon"
+                    />
+                </div>
+            </p-button>
+            <p-menu #menu [model]="mobileMenu" [popup]="true" appendTo="body">
+            </p-menu>
+        </ng-container>
+    </div>
+
+    <ng-template #loggedOut>
+        <p-button
+            styleClass="btn-primary-inverse p-button-sm"
+            (click)="login()"
+        >
+            <div class="button-inner-container">
+                <img src="/assets/icons/ic_nav_user.svg" alt="user icon" />
+                <span>Log In</span>
+            </div>
+        </p-button>
+    </ng-template>
+</nav>

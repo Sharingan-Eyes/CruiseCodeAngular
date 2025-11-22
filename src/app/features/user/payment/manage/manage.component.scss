@@ -1,0 +1,50 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-l);
+}
+
+.payment-card {
+    background: var(--color-white);
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-l);
+    .method-header {
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .section-container {
+        .payment-method-container {
+            margin-bottom: var(--spacing-xl);
+            .method-header {
+                display: flex;
+                gap: var(--gap-xs);
+                flex-direction: column;
+                margin-bottom: var(--spacing-sm);
+            }
+        }
+    }
+}
+
+::ng-deep .p-divider-horizontal {
+    margin: var(--spacing-sm);
+}
+
+::ng-deep .payment-options {
+    width: 50%;
+}
+
+@media (max-width: 768px) {
+    ::ng-deep .payment-options {
+        width: 100%;
+    }
+
+    .header-container {
+        flex-wrap: wrap;
+    }
+}
+
+.dropdown-cc-options {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xs);
+}

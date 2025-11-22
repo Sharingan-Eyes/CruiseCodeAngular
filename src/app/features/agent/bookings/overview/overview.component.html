@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="header-container">
+        <h1 class="current">Bookings</h1>
+        <button pButton [routerLink]="['/']" class="btn-add">
+            Add Booking
+            <img src="/assets/icons/ic_plus_blue.svg" alt="add icon" />
+        </button>
+    </div>
+    <app-advanced-search></app-advanced-search>
+    <p-divider></p-divider>
+    <app-quick-actions></app-quick-actions>
+
+    <div class="booking-table-container">
+        <app-booking-table></app-booking-table>
+        <app-loader-embed
+            [isDisplayed]="(isLoading$ | async) === true"
+        ></app-loader-embed>
+    </div>
+</div>

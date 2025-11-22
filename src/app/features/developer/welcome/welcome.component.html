@@ -1,0 +1,5 @@
+<ng-container *ngIf="markdownUrls$ | async as markdownUrls">
+    <div>
+        <markdown [src]="markdownUrls.intro"> </markdown>
+    </div>
+</ng-container>

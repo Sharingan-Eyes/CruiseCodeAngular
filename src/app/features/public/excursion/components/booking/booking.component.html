@@ -1,0 +1,243 @@
+<ng-container *ngIf="inventoryDetails$ | async as inventoryDetails">
+    <ng-container *ngIf="details && inventoryDetails">
+        <div class="booking-container">
+            <div class="heading-container">
+                <div class="location-container">
+                    <img
+                        src="/assets/icons/ic_search_location.svg"
+                        alt="Location icon"
+                    />
+                    <span class="h3">{{ inventoryDetails.portName }}</span>
+                </div>
+                <div class="datetime-container">
+                    <img
+                        src="/assets/icons/ic_search_calendar.svg"
+                        alt="Calendar icon"
+                    />
+                    <span>{{
+                        inventoryDetails.tourInventoryDate
+                            | date : 'EEEE MMMM d, y'
+                    }}</span>
+                </div>
+
+                <div class="starting-price-container">
+                    <span class="body">From</span>
+                    <span class="h2">
+                        {{
+                            details.adultPrice
+                                | currency : 'USD' : 'symbol' : '1.0-0'
+                        }}
+                    </span>
+                </div>
+            </div>
+
+            <p-divider></p-divider>
+
+            <div class="age-container">
+                <span class="h4 section-title">Age At Time Of Activity</span>
+                <div class="participants-container">
+                    <!-- adults -->
+                    <div class="participant-container">
+                        <div class="description">
+                            <label for="adult">
+                                <img
+                                    src="/assets/icons/ic_booking_adult.svg"
+                                    alt="Adult icon"
+                                />
+                                Adults
+                            </label>
+                            <span>(13-99)</span>
+                        </div>
+                        <p-inputNumber
+                            inputId="adult"
+                            [showButtons]="true"
+                            buttonLayout="horizontal"
+                            spinnerMode="horizontal"
+                            [min]="0"
+                            [step]="1"
+                            [(ngModel)]="bookingAdults"
+                            (onInput)="onBookingParticipantsUpdated()"
+                            decrementButtonClass="stepper-button"
+                            incrementButtonClass="stepper-button"
+                            incrementButtonIcon="pi pi-plus"
+                            decrementButtonIcon="pi pi-minus"
+                            inputStyleClass="participant-input"
+                        >
+                        </p-inputNumber>
+                    </div>
+
+                    <!-- children -->
+                    <div class="participant-container">
+                        <div class="description">
+                            <label for="children">
+                                <img
+                                    src="/assets/icons/ic_booking_children.svg"
+                                    alt="Adult children"
+                                />
+                                Children
+                            </label>
+                            <span>(2-12)</span>
+                        </div>
+                        <p-inputNumber
+                            inputId="children"
+                            [(ngModel)]="bookingChildren"
+                            (onInput)="onBookingParticipantsUpdated()"
+                            [showButtons]="true"
+                            buttonLayout="horizontal"
+                            spinnerMode="horizontal"
+                            [min]="0"
+                            [step]="1"
+                            decrementButtonClass="stepper-button"
+                            incrementButtonClass="stepper-button"
+                            incrementButtonIcon="pi pi-plus"
+                            decrementButtonIcon="pi pi-minus"
+                            inputStyleClass="participant-input"
+                        >
+                        </p-inputNumber>
+                    </div>
+
+                    <!-- infants -->
+                    <div class="participant-container">
+                        <div class="description">
+                            <label for="infant">
+                                <img
+                                    src="/assets/icons/ic_booking_infant.svg"
+                                    alt="Infant icon"
+                                />
+                                Infants
+                            </label>
+                            <span>(Under 2)</span>
+                        </div>
+                        <p-inputNumber
+                            inputId="infant"
+                            [(ngModel)]="bookingInfants"
+                            (onInput)="onBookingParticipantsUpdated()"
+                            [showButtons]="true"
+                            buttonLayout="horizontal"
+                            spinnerMode="horizontal"
+                            [min]="0"
+                            [step]="1"
+                            decrementButtonClass="stepper-button"
+                            incrementButtonClass="stepper-button"
+                            incrementButtonIcon="pi pi-plus"
+                            decrementButtonIcon="pi pi-minus"
+                            inputStyleClass="participant-input"
+                        >
+                        </p-inputNumber>
+                    </div>
+                </div>
+            </div>
+
+            <div class="time-container">
+                <span class="h4 section-title">Time Available</span>
+
+                <ng-container *ngIf="tourTimes$ | async as tourTimes">
+                    <ng-container
+                        *ngIf="
+                            tourTimes && tourTimes.length > 0;
+                            else noTimeAvailable
+                        "
+                    >
+                        <div class="time-options-container">
+                            <p-selectButton
+                                [options]="tourTimes"
+                                [ngModel]="selectedTime"
+                                (ngModelChange)="selectedTimeChange($event)"
+                                styleClass="options-container"
+                                optionDisabled="disabled"
+                            >
+                                <ng-template let-item>
+                                    <app-time-slot
+                                        [timeSlot]="item"
+                                        [bookedSeats]="
+                                            bookingAdults + bookingChildren
+                                        "
+                                    ></app-time-slot>
+                                </ng-template>
+                            </p-selectButton>
+                        </div>
+                    </ng-container>
+                    <ng-template #noTimeAvailable>
+                        <span class="body time-empty-state">
+                            No Available Times based off criteria
+                        </span>
+                    </ng-template>
+                </ng-container>
+            </div>
+
+            <div class="prices-container">
+                <span class="h4 section-title">Price</span>
+                <div class="price-container">
+                    <span>{{ bookingAdults || 0 }} Adults</span>
+                    <span>{{
+                        (bookingAdults || 0) * details.adultPrice
+                            | currency : 'USD'
+                    }}</span>
+                </div>
+                <div class="price-container">
+                    <span>{{ bookingChildren || 0 }} Children</span>
+                    <span>{{
+                        (bookingChildren || 0) * details.childPrice
+                            | currency : 'USD'
+                    }}</span>
+                </div>
+                <div *ngIf="bookingInfants > 0" class="price-container">
+                    <span>{{ bookingInfants || 0 }} Infants</span>
+                    <span>{{ 0 | currency : 'USD' }} </span>
+                </div>
+                <div class="price-container subtotal-container">
+                    <span>Sub Total</span>
+                    <span>
+                        {{
+                            bookingAdults * details.adultPrice +
+                                bookingChildren * details.childPrice
+                                | currency : 'USD'
+                        }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="cta-container">
+                <div class="btn-container">
+                    <ng-container
+                        *ngIf="{
+                            itemIsInCart: itemIsInCart$ | async,
+                            seatLimitReached: seatLimitReached$ | async
+                        } as data"
+                    >
+                        <!-- If the item is in the cart, they can edit the item on the cart page -->
+                        <ng-container
+                            *ngIf="data.itemIsInCart === true; else notInCart"
+                        >
+                            <p-button
+                                label="Item already in Cart"
+                                styleClass="btn-primary btn-full"
+                                (click)="goToCart()"
+                            ></p-button>
+                        </ng-container>
+                        <!-- If the item is not in the cart, they can add it to the cart as long as there are at least 1 guest-->
+                        <ng-template #notInCart>
+                            <p-button
+                                label="Add To Cart"
+                                styleClass="btn-primary btn-full"
+                                (click)="addToCart()"
+                                [disabled]="
+                                    !selectedTime ||
+                                    data.seatLimitReached === true ||
+                                    bookingAdults + bookingChildren === 0
+                                "
+                            ></p-button>
+                        </ng-template>
+                    </ng-container>
+                </div>
+                <div class="btn-container">
+                    <p-button
+                        label="Back To Shopping"
+                        styleClass="btn-primary-inverse btn-full"
+                        (click)="backToShopping()"
+                    ></p-button>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>

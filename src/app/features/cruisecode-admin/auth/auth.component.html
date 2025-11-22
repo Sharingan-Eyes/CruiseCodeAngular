@@ -1,0 +1,33 @@
+<div class="container">
+    <h1>Authentication</h1>
+
+    <ng-container *ngIf="dataSource?.length > 0; else noData">
+        <p-table
+            #dt1
+            name="dt1"
+            [value]="dataSource"
+            dataKey="month"
+            styleClass="p-datatable-customers p-datatable-gridlines"
+        >
+            <ng-template pTemplate="header" class="p-datatable-header">
+                <tr>
+                    <th>Claim</th>
+                    <th>Description</th>
+                    <th>Value</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+                <tr>
+                    <td>{{ data.claim }}</td>
+                    <td>{{ data.description }}</td>
+                    <td>{{ data.value }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </ng-container>
+    <ng-template #noData>
+        <div>
+            <p>You do not have the correct roles</p>
+        </div>
+    </ng-template>
+</div>

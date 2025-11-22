@@ -1,0 +1,15 @@
+ul {
+    margin: 0;
+
+    li:not(:last-child) {
+        margin-bottom: var(--spacing-2xs);
+        &.body {
+            color: var(--color-gray-700);
+        }
+    }
+}
+
+.faq-icon {
+    font-size: var(--font-size-heading-md);
+    color: var(--color-blue-500);
+}

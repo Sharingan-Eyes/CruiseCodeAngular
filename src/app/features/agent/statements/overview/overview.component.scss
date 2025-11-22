@@ -1,0 +1,28 @@
+.statements-overview-container {
+    .manage-btn {
+        color: var(--color-blue-500);
+        background-color: var(--color-blue-50);
+        border-radius: var(--border-radius-base);
+        border: none;
+        text-decoration: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: calc(var(--spacing-2xs) / 2);
+        padding: var(--spacing-2xs);
+    }
+    ::ng-deep .p-dropdown {
+        width: 100%;
+        max-width: 300px !important;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    .statements-overview-container {
+        .manage-btn {
+            span {
+                display: none;
+            }
+        }
+    }
+}

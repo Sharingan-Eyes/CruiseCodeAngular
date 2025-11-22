@@ -1,0 +1,25 @@
+<div class="checkout-container">
+    <div class="mobile-banner" (click)="openOrderDetails()">
+        <div class="description-container">
+            <span class="text-decoration-underline">Show Order Details</span>
+            <img src="/assets/icons/ic_caret_down.svg" alt="Details Icon" />
+        </div>
+        <ng-container *ngIf="estimatedTotal$ | async as estimatedTotal">
+            <span class="body price">
+                {{ estimatedTotal | currency : 'USD' }}
+            </span>
+        </ng-container>
+    </div>
+    <div class="content-container">
+        <div class="form-container">
+            <app-checkout-form></app-checkout-form>
+        </div>
+        <div class="order-detail-container">
+            <app-order-details></app-order-details>
+        </div>
+    </div>
+</div>
+
+<!-- modals -->
+<app-retrieve-ticket></app-retrieve-ticket>
+<app-order-details-mobile></app-order-details-mobile>

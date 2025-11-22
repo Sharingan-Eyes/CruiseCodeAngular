@@ -1,0 +1,30 @@
+<ng-container *ngIf="tourDetails">
+    <div class="section-container">
+        <div class="section-header-container">
+            <img
+                src="/assets/icons/ic_excursion_itinerary.svg"
+                alt="Location icon"
+            />
+            <h4>Pickup/Drop-Off</h4>
+        </div>
+
+        <div class="content-container">
+            <div class="map-container">
+                <ng-container *ngIf="mapSrc">
+                    <div [innerHtml]="mapSrc"></div>
+                </ng-container>
+            </div>
+            <div class="map-description-container">
+                <img
+                    src="/assets/icons/ic_excursion_itinerary.svg"
+                    alt="Location icon"
+                />
+                <span class="body"
+                    ><b>{{ tourDetails.pickupAddress }}</b> ({{
+                        tourDetails.pickupLocationName || ''
+                    }})</span
+                >
+            </div>
+        </div>
+    </div>
+</ng-container>

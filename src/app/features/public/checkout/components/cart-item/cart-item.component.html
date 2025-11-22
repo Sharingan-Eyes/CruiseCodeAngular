@@ -1,0 +1,80 @@
+<ng-container *ngIf="cartItem">
+    <div class="cart-item-container">
+        <div class="cart-item-header align-items-center">
+            <div class="cruise-icon">
+                <img src="/assets/icons/ic_search_boat.svg" alt="Cruise Ship" />
+            </div>
+            <div class="cart-cruise-line">
+                <span class="h3 margin-y-0">{{ cartItem.tourName }}</span>
+            </div>
+        </div>
+        <p-divider></p-divider>
+        <div class="cart-item-body">
+            <div class="item-img">
+                <img
+                    [src]="cartItem.shoppingCartImagePath"
+                    [alt]="cartItem.tourName + ' Slideshow image'"
+                />
+            </div>
+            <div class="item-info">
+                <div class="item-info-header">
+                    <span class="h4 margin-y-0">
+                        {{ cartItem.tourName }}
+                    </span>
+                    <div class="price-container">
+                        <span class="h5 margin-y-0">
+                            {{
+                                cartItem.adults * cartItem.adultPrice +
+                                    cartItem.children * cartItem.childPrice
+                                    | currency : 'USD'
+                            }}
+                        </span>
+                    </div>
+                </div>
+                <div class="item-info-details">
+                    <div class="line-item">
+                        <img
+                            src="/assets/icons/ic_search_calendar_alt.svg"
+                            alt="Calendar icon"
+                        />
+                        <ng-container
+                            *ngIf="cartItem.bookingDate && cartItem.bookingTime"
+                        >
+                            <span class="body">
+                                {{ cartItem.bookingDate | date : 'longDate' }}
+
+                                {{ cartItem.bookingTime | timeFormat }}
+                            </span>
+                        </ng-container>
+                    </div>
+                    <div class="line-item">
+                        <img
+                            src="/assets/icons/ic_users_alt.svg"
+                            alt="Passengers icon"
+                        />
+                        <span class="body">
+                            {{ cartItem.adults }} Adults,
+                            {{ cartItem.children }}
+                            Children<ng-container *ngIf="cartItem.infants > 0"
+                                >,
+                                {{ cartItem.infants }}
+                                Infants
+                            </ng-container>
+                        </span>
+                    </div>
+                    <div class="line-item">
+                        <img
+                            src="/assets/icons/ic_star.svg"
+                            alt="Calendar icon"
+                        />
+                        <span class="body"
+                            >{{ cartItem.leadFirstName || '' }}
+                            {{ cartItem.leadLastName || '' }}</span
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p-divider></p-divider>
+    </div>
+</ng-container>

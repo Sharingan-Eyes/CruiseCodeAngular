@@ -1,0 +1,36 @@
+<div class="container">
+    <h1>URL Parser</h1>
+
+    <p>
+        Paste the hashed value from the URL below to parse its contents (don't
+        include the full url)
+    </p>
+
+    <div class="form-container">
+        <input
+            [(ngModel)]="base64String"
+            type="text"
+            autocomplete="off"
+            pInputText
+        />
+        <button pButton class="btn btn-primary" (click)="interpretString()">
+            Parse
+        </button>
+    </div>
+    <ng-container *ngIf="interprettedString">
+        <div class="results-container">
+            <span class="h3 success-text">Successfully Parsed Data</span>
+            <div class="code-container">
+                <pre>{{ interprettedString | json }}</pre>
+            </div>
+        </div>
+    </ng-container>
+    <ng-container *ngIf="errorString">
+        <div class="results-container">
+            <span class="h3 error-text">Error Parsing Data</span>
+            <div class="code-container">
+                <pre class="error-text">{{ errorString | json }}</pre>
+            </div>
+        </div>
+    </ng-container>
+</div>

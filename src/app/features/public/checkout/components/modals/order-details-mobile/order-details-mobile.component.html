@@ -1,0 +1,114 @@
+<ng-container *ngIf="{ cartItems: cartItems$ | async } as data">
+    <p-dialog
+        [(visible)]="isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [style]="{
+            width: '100%',
+            height: '100%',
+            'max-height': '100%',
+            'padding-top': '70px'
+        }"
+        [draggable]="false"
+        [resizable]="false"
+    >
+        <div class="container">
+            <div class="details-header">
+                <h2>Review Order Details</h2>
+                <button
+                    class="btn-primary-inverse"
+                    pButton
+                    [routerLink]="['/cart']"
+                >
+                    <img
+                        class="margin-right-xs"
+                        src="/assets/icons/ic_pencil.svg"
+                    />Edit
+                </button>
+            </div>
+            <ng-container *ngIf="data.cartItems">
+                <div
+                    class="cart-container"
+                    *ngFor="let cartItem of data.cartItems"
+                >
+                    <app-cart-item [cartItem]="cartItem"></app-cart-item>
+                </div>
+            </ng-container>
+
+            <!-- promo button -->
+            <app-discount></app-discount>
+
+            <p-divider></p-divider>
+            <div class="summary-container">
+                <ng-container *ngIf="discounts$ | async as discounts">
+                    <div class="cost-wrapper">
+                        <span class="body-m"
+                            >Discount
+                            <ng-container
+                                *ngIf="discountCode$ | async as discountCode"
+                            >
+                                (<b>{{ discountCode | uppercase }}</b
+                                >)
+                            </ng-container>
+                            <button
+                                pButton
+                                class="p-button-link"
+                                (click)="removeDiscount()"
+                            >
+                                Remove
+                            </button>
+                        </span>
+                        <span class="body-m">
+                            {{ -discounts | currency : 'USD' }}
+                        </span>
+                    </div>
+                </ng-container>
+                <div class="cost-wrapper">
+                    <ng-container
+                        *ngIf="{
+                            data: costBreakDown$ | async
+                        } as costBreakDown"
+                    >
+                        <span
+                            class="body-m"
+                            [pTooltip]="costBreakDown.data || ''"
+                            appendTo="body"
+                            tooltipStyleClass="feesbreakdown-tooltip"
+                            >Taxes and Fees <i class="pi pi-question-circle"></i
+                        ></span>
+                        <span class="body-m">
+                            <ng-container
+                                *ngIf="feesAndTaxes$ | async as feesAndTaxes"
+                            >
+                                {{ feesAndTaxes | currency : 'USD' }}
+                            </ng-container>
+                        </span>
+                    </ng-container>
+                </div>
+                <div class="cost-wrapper total">
+                    <span class="h4">Total</span>
+                    <ng-container
+                        *ngIf="estimatedTotal$ | async as estimatedTotal"
+                    >
+                        <span class="h4">
+                            {{ estimatedTotal | currency : 'USD' }}
+                        </span>
+                    </ng-container>
+                </div>
+            </div>
+            <div class="action-btn-container">
+                <button
+                    pButton
+                    class="btn-primary"
+                    [disabled]="!data.cartItems || data.cartItems.length === 0"
+                    (click)="book()"
+                >
+                    Book Now
+                </button>
+                <a class="btn-primary-inverse" [routerLink]="['/']">
+                    Back to Shopping
+                </a>
+            </div>
+        </div>
+    </p-dialog>
+</ng-container>

@@ -1,0 +1,116 @@
+<div class="container">
+    <h1>Connect</h1>
+
+    <p>
+        Administer the CruiseCode Connect API. Any changes made here will be
+        reflected in their respective environments unless specified otherwise.
+    </p>
+
+    <div class="requests-container">
+        <h2>Connect API Key Requests</h2>
+        <ng-container
+            *ngIf="{
+                status: status$ | async,
+                keyRequests: keyRequests$ | async
+            } as data"
+        >
+            <ng-container [ngSwitch]="data.status">
+                <ng-container *ngSwitchCase="'loading'">
+                    <app-loader-embed [isDisplayed]="true"></app-loader-embed>
+                </ng-container>
+                <ng-container *ngSwitchCase="'error'">
+                    <span class="error-text">Error loading data</span>
+                </ng-container>
+
+                <ng-container *ngSwitchCase="'idle'">
+                    <ng-container
+                        *ngIf="
+                            data.keyRequests && data.keyRequests.length > 0;
+                            else noData
+                        "
+                    >
+                        <p-table
+                            #dt1
+                            name="keyRequests"
+                            [value]="data.keyRequests || []"
+                            dataKey="id"
+                            [scrollable]="true"
+                            [tableStyle]="{ width: '100%' }"
+                            sortField="createdDate"
+                            [sortOrder]="-1"
+                            styleClass="p-datatable-gridlines"
+                        >
+                            <ng-template
+                                pTemplate="header"
+                                class="p-datatable-header"
+                            >
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Company Name</th>
+                                    <th>Website</th>
+                                    <th>Request Date</th>
+                                    <th>Status</th>
+                                    <th alignFrozen="right" pFrozenColumn>
+                                        Action
+                                    </th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-data>
+                                <tr>
+                                    <td>{{ data.email }}</td>
+                                    <td>{{ data.companyName || '-' }}</td>
+                                    <td>{{ data.website || '-' }}</td>
+                                    <td>
+                                        {{ data.createdDate | date : 'short' }}
+                                    </td>
+                                    <td>
+                                        <ng-container
+                                            *ngIf="data.accepted; else unknown"
+                                        >
+                                            <span class="success-text"
+                                                >Accepted</span
+                                            >
+                                        </ng-container>
+                                        <ng-template #unknown>
+                                            <span>Pending/Denied</span>
+                                        </ng-template>
+                                    </td>
+                                    <td alignFrozen="right" pFrozenColumn>
+                                        <ng-container
+                                            *ngIf="
+                                                !data.accepted;
+                                                else denyButton
+                                            "
+                                        >
+                                            <button
+                                                pButton
+                                                class="btn btn-primary"
+                                                (click)="acceptRequest(data.id)"
+                                            >
+                                                Accept
+                                            </button>
+                                        </ng-container>
+                                        <ng-template #denyButton>
+                                            <button
+                                                pButton
+                                                class="btn btn-danger"
+                                                (click)="denyRequest(data.id)"
+                                            >
+                                                Deny
+                                            </button>
+                                        </ng-template>
+                                    </td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </ng-container>
+                </ng-container>
+            </ng-container>
+            <ng-template #noData>
+                <div>
+                    <p>You do not have any pending requests</p>
+                </div>
+            </ng-template>
+        </ng-container>
+    </div>
+</div>

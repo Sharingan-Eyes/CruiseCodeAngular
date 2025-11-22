@@ -1,0 +1,88 @@
+# Node.js with Angular
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+    - master
+
+pool:
+    vmImage: ubuntu-latest
+
+steps:
+    - task: NodeTool@0
+      inputs:
+          versionSpec: '18.x'
+      displayName: 'Install Node.js'
+
+    - script: |
+          npm install --save --force
+      displayName: 'npm install'
+
+    - script: |
+          npm run build -- -c development --output-path ./dist/development
+      displayName: 'ng build development'
+
+    - script: |
+          npm run build -- -c stage --output-path ./dist/stage
+      displayName: 'ng build stage'
+
+    - script: |
+          npm run build -- -c production --output-path ./dist/production
+      displayName: 'ng build production'
+
+    - task: CopyFiles@2
+      inputs:
+          SourceFolder: 'dist/development'
+          Contents: '**'
+          TargetFolder: '$(build.ArtifactStagingDirectory)/development'
+
+    - task: CopyFiles@2
+      inputs:
+          SourceFolder: 'dist/stage'
+          Contents: '**'
+          TargetFolder: '$(build.ArtifactStagingDirectory)/stage'
+
+    - task: CopyFiles@2
+      inputs:
+          SourceFolder: 'dist/production'
+          Contents: '**'
+          TargetFolder: '$(build.ArtifactStagingDirectory)/production'
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive files: Development'
+      inputs:
+          rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/development'
+          includeRootFolder: false
+          archiveType: zip
+          archiveFile: $(Build.ArtifactStagingDirectory)/development/$(Build.BuildId).zip
+          replaceExistingArchive: true
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive files: Stage'
+      inputs:
+          rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/stage'
+          includeRootFolder: false
+          archiveType: zip
+          archiveFile: $(Build.ArtifactStagingDirectory)/stage/$(Build.BuildId).zip
+          replaceExistingArchive: true
+
+    - task: ArchiveFiles@2
+      displayName: 'Archive files: Production'
+      inputs:
+          rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/production'
+          includeRootFolder: false
+          archiveType: zip
+          archiveFile: $(Build.ArtifactStagingDirectory)/production/$(Build.BuildId).zip
+          replaceExistingArchive: true
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'drop'
+          publishLocation: 'Container'
+    - task: DownloadBuildArtifacts@1
+      inputs:
+          buildType: 'current'
+          downloadType: 'specific'
+          downloadPath: '$(System.ArtifactsDirectory)'

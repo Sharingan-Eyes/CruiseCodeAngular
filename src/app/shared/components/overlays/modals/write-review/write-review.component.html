@@ -1,0 +1,55 @@
+<p-dialog
+    [(visible)]="isOpen"
+    (onHide)="closeModal()"
+    [modal]="true"
+    [style]="{ width: '50vw', height: 'auto' }"
+    [breakpoints]="{ '768px': '90vw' }"
+    [draggable]="false"
+    [resizable]="false"
+>
+    <ng-template pTemplate="header">
+        <h2>Write A Review</h2>
+    </ng-template>
+    <div class="modal-inner-container">
+        <form [formGroup]="reviewForm" (submit)="submitReview()">
+            <div class="input-container">
+                <label htmlFor="name">Name</label>
+                <input type="text" pInputText formControlName="name" />
+            </div>
+            <div class="input-container">
+                <label htmlFor="email">Email</label>
+                <input type="email" pInputText formControlName="email" />
+            </div>
+            <div class="textarea-container">
+                <label htmlFor="review">Comments</label>
+                <textarea pInputTextarea formControlName="review"></textarea>
+            </div>
+            <div class="rating-container">
+                <label htmlFor="rating">Rating</label>
+                <p-rating formControlName="rating" [cancel]="false" [stars]="5">
+                    <ng-template pTemplate="onicon">
+                        <img
+                            src="/assets/icons/ic_rating_filled.svg"
+                            alt="star filled icon"
+                            width="20px"
+                            height="20px"
+                        />
+                    </ng-template>
+                    <ng-template pTemplate="officon">
+                        <img
+                            src="/assets/icons/ic_rating_empty.svg"
+                            alt="star empty icon"
+                            width="20px"
+                            height="20px"
+                        />
+                    </ng-template>
+                </p-rating>
+            </div>
+            <p-button
+                type="submit"
+                styleClass="btn-primary p-button-sm"
+                label="Submit Review"
+            ></p-button>
+        </form>
+    </div>
+</p-dialog>

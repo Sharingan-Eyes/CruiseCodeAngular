@@ -1,0 +1,44 @@
+<ng-container *ngIf="paymentInfo">
+    <div class="payment-method">
+        <div class="method-container">
+            <app-cc-identification
+                [cardType]="paymentInfo.cardType.toLowerCase()"
+            ></app-cc-identification>
+            <span>
+                Ending in
+                {{ paymentInfo.cardNumber | slice : -4 }}
+            </span>
+        </div>
+        <div class="action-container">
+            <ng-container
+                *ngIf="{
+                    isEditPaymentEnabled: isEditPaymentEnabled$ | async,
+                    isRemovePaymentEnabled: isRemovePaymentEnabled$ | async
+                } as config"
+            >
+                <ng-container *ngIf="config.isEditPaymentEnabled">
+                    <button
+                        pButton
+                        class="p-button-link"
+                        [routerLink]="['edit', paymentInfo.id]"
+                    >
+                        Edit
+                    </button>
+                </ng-container>
+                <ng-container
+                    *ngIf="
+                        config.isEditPaymentEnabled &&
+                        config.isRemovePaymentEnabled
+                    "
+                >
+                    <p-divider layout="vertical"></p-divider>
+                </ng-container>
+                <ng-container *ngIf="config.isRemovePaymentEnabled">
+                    <button pButton class="p-button-link" (click)="remove()">
+                        Remove
+                    </button>
+                </ng-container>
+            </ng-container>
+        </div>
+    </div>
+</ng-container>

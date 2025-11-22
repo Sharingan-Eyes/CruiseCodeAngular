@@ -1,0 +1,280 @@
+<ng-container *ngIf="cart as cartItem">
+    <form class="cart-item" [formGroup]="editableFieldsForm">
+        <div class="item-header">
+            <ng-container
+                *ngIf="cartItem.isCruisePassenger; else portPassenger"
+            >
+                <span class="h1">
+                    {{ cartItem.shipName }}
+                </span>
+            </ng-container>
+            <ng-template #portPassenger>
+                <!-- TODO: what do we need to display here -->
+                <!-- <span class="h1">
+                    {{ cartItem }}
+                </span> -->
+            </ng-template>
+        </div>
+        <div class="section-content-container">
+            <!-- bookings -->
+            <div class="section-inner-container booking-container">
+                <span class="body-m section-heading">Bookings</span>
+                <div class="booking-inner-container">
+                    <button
+                        pButton
+                        class="remove-btn remove-btn-top"
+                        (click)="onRemove()"
+                    >
+                        <img
+                            src="/assets/icons/ic_remove.svg"
+                            alt="Remove Icon"
+                        />
+                        Remove
+                    </button>
+                    <div class="row-container">
+                        <img
+                            class="product-image"
+                            [src]="cartItem.shoppingCartImagePath"
+                            [alt]="cartItem.tourName + ' Slideshow image'"
+                        />
+                        <div class="booking-text-container">
+                            <h3 class="margin-y-0">
+                                {{ cartItem.tourName }}
+                            </h3>
+                            <ng-container
+                                *ngIf="
+                                    cartItem.bookingDate && cartItem.bookingTime
+                                "
+                            >
+                                <div class="row-container">
+                                    <img
+                                        src="/assets/icons/ic_search_calendar_alt.svg"
+                                        alt="Calendar icon"
+                                    />
+                                    <span class="body-lg">
+                                        {{
+                                            cartItem.bookingDate
+                                                | date : 'longDate'
+                                        }}
+                                        {{ cartItem.bookingTime | timeFormat }}
+                                    </span>
+                                </div>
+                            </ng-container>
+                            <div class="row-container">
+                                <img
+                                    src="/assets/icons/ic_users_alt.svg"
+                                    alt="User icon"
+                                />
+                                <span class="body-lg">
+                                    {{ cartItem.adults }} Adults,
+                                    {{ cartItem.children }}
+                                    Children<ng-container
+                                        *ngIf="cartItem.infants > 0"
+                                        >,
+                                        {{ cartItem.infants }}
+                                        Infants
+                                    </ng-container>
+                                </span>
+                            </div>
+                            <div class="price-container">
+                                <span class="body-xl">{{
+                                    cartItem.adultPrice * cart.adults +
+                                        cartItem.childPrice * cart.children
+                                        | currency : 'USD'
+                                }}</span>
+                            </div>
+                        </div>
+                        <button pButton class="remove-btn" (click)="onRemove()">
+                            <img src="/assets/icons/ic_remove.svg" /> Remove
+                        </button>
+                    </div>
+                    <div class="price-container">
+                        <span class="gray-600 h3">Price</span>
+                        <span class="h3">{{
+                            cartItem.adultPrice * cartItem.adults +
+                                cartItem.childPrice * cartItem.children
+                                | currency : 'USD'
+                        }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- number of people -->
+            <div class="section-inner-container people-container">
+                <span class="body-m section-heading">Number of people</span>
+                <div class="people-inner-container">
+                    <div class="age-container">
+                        <div class="participants-container">
+                            <div class="participant-container">
+                                <div class="description">
+                                    <label for="adult">
+                                        <img
+                                            src="/assets/icons/ic_booking_adult.svg"
+                                            alt="Adult icon"
+                                        />
+                                        Adults
+                                    </label>
+                                    <span>(13-99)</span>
+                                </div>
+                                <p-inputNumber
+                                    inputId="adult"
+                                    [showButtons]="true"
+                                    buttonLayout="horizontal"
+                                    spinnerMode="horizontal"
+                                    [min]="0"
+                                    [step]="1"
+                                    formControlName="adults"
+                                    (onInput)="onBookingParticipantsUpdated()"
+                                    decrementButtonClass="stepper-button"
+                                    incrementButtonClass="stepper-button"
+                                    incrementButtonIcon="pi pi-plus"
+                                    decrementButtonIcon="pi pi-minus"
+                                    inputStyleClass="participant-input"
+                                >
+                                </p-inputNumber>
+                            </div>
+                            <div class="participant-container">
+                                <div class="description">
+                                    <label for="children">
+                                        <img
+                                            src="/assets/icons/ic_booking_children.svg"
+                                            alt="Adult children"
+                                        />
+                                        Children
+                                    </label>
+                                    <span>(2-12)</span>
+                                </div>
+                                <p-inputNumber
+                                    inputId="children"
+                                    [showButtons]="true"
+                                    formControlName="children"
+                                    (onInput)="onBookingParticipantsUpdated()"
+                                    buttonLayout="horizontal"
+                                    spinnerMode="horizontal"
+                                    [min]="0"
+                                    [step]="1"
+                                    decrementButtonClass="stepper-button"
+                                    incrementButtonClass="stepper-button"
+                                    incrementButtonIcon="pi pi-plus"
+                                    decrementButtonIcon="pi pi-minus"
+                                    inputStyleClass="participant-input"
+                                >
+                                </p-inputNumber>
+                            </div>
+
+                            <div class="participant-container">
+                                <div class="description">
+                                    <label for="infant">
+                                        <img
+                                            src="/assets/icons/ic_booking_infant.svg"
+                                            alt="Infant icon"
+                                        />
+                                        Infants
+                                    </label>
+                                    <span>(Under 2)</span>
+                                </div>
+                                <p-inputNumber
+                                    inputId="infant"
+                                    [showButtons]="true"
+                                    formControlName="infants"
+                                    (onInput)="onBookingParticipantsUpdated()"
+                                    buttonLayout="horizontal"
+                                    spinnerMode="horizontal"
+                                    [min]="0"
+                                    [step]="1"
+                                    decrementButtonClass="stepper-button"
+                                    incrementButtonClass="stepper-button"
+                                    incrementButtonIcon="pi pi-plus"
+                                    decrementButtonIcon="pi pi-minus"
+                                    inputStyleClass="participant-input"
+                                >
+                                </p-inputNumber>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- timing -->
+            <div class="section-inner-container timing-container">
+                <span class="body-m section-heading">Timing</span>
+                <div class="timing-inner-container">
+                    <span>
+                        Activity Starts at
+                        <ng-container *ngIf="cartItem.bookingTime">
+                            {{ cartItem.bookingTime | timeFormat }}
+                        </ng-container>
+                    </span>
+                    <div>
+                        <button
+                            pButton
+                            class="btn-primary-inverse timing-btn"
+                            [disabled]="alternateTimeDisabled"
+                            (click)="onUpdateBookingTime()"
+                        >
+                            <img src="/assets/icons/ic_pencil.svg" />
+                            View Alternate Times
+                        </button>
+                    </div>
+                    <ng-container *ngIf="alternateTimeDisabled">
+                        <span class="no-alternate-time"
+                            >No alternate time available</span
+                        >
+                    </ng-container>
+                </div>
+            </div>
+
+            <!-- lead traveler -->
+            <div class="section-inner-container lead-traveler-container">
+                <span class="body-m section-heading">Lead Traveler</span>
+                <div class="lead-traveler-inner-container">
+                    <div class="textfield-container">
+                        <label
+                            for="contactPersonFirstName"
+                            class="form-control-label"
+                            >First Name</label
+                        >
+                        <input
+                            id="contactPersonFirstName"
+                            name="contactPersonFirstName"
+                            type="text"
+                            class="form-control form-control-custom p-inputtext"
+                            autocomplete="off"
+                            formControlName="leadFirstName"
+                            (input)="onLeadNameUpdated()"
+                            pInputText
+                        />
+                    </div>
+
+                    <div class="textfield-container">
+                        <label
+                            for="contactPersonFirstName"
+                            class="form-control-label"
+                            >Last Name</label
+                        >
+                        <input
+                            id="contactPersonFirstName"
+                            name="contactPersonFirstName"
+                            type="text"
+                            class="form-control form-control-custom p-inputtext"
+                            autocomplete="off"
+                            formControlName="leadLastName"
+                            (input)="onLeadNameUpdated()"
+                            pInputText
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- action -->
+            <div class="section-inner-container action-container">
+                <span class="body-m section-heading">Action</span>
+                <div class="action-inner-container">
+                    <button pButton class="remove-btn" (click)="onRemove()">
+                        <img src="/assets/icons/ic_remove.svg" /> Remove
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</ng-container>

@@ -1,0 +1,156 @@
+<div class="container">
+    <div class="card payment-card">
+        <div class="header-outer-container">
+            <div class="header-container">
+                <h1 class="current">Saved Payment Methods</h1>
+                <ng-container *ngIf="isAddPaymentEnabled$ | async">
+                    <button
+                        pButton
+                        class="btn-primary-inverse"
+                        [routerLink]="['new']"
+                    >
+                        Add New Card
+                    </button>
+                </ng-container>
+            </div>
+        </div>
+        <!-- primary method -->
+        <div class="section-container">
+            <div class="payment-method-container">
+                <ng-container
+                    *ngIf="
+                        primaryPayments$ | async as primaryPaymentMethods;
+                        else noSavedPrimaryMethods
+                    "
+                >
+                    <div class="method-header">
+                        <span class="h3">Primary Method</span>
+                        <span class="body-s">
+                            Primary method is the method set by default for all
+                            your payments at CruiseCode
+                        </span>
+                    </div>
+                    <p-divider></p-divider>
+                    <app-payment-card
+                        [paymentInfo]="primaryPaymentMethods"
+                    ></app-payment-card>
+                </ng-container>
+                <ng-template #noSavedPrimaryMethods>
+                    <div class="empty-primary-method">
+                        <span class="body-m">No Saved Payment</span>
+                    </div>
+                </ng-template>
+            </div>
+        </div>
+        <ng-container *ngIf="payments$ | async as allPayments">
+            <ng-container *ngIf="allPayments && allPayments.length > 0">
+                <div class="section-container">
+                    <div class="payment-method-container">
+                        <div class="method-header">
+                            <span class="h3">Payment Methods</span>
+                            <span class="body-s">
+                                Payments method are the method saved for all
+                                your payments at CruiseCode
+                            </span>
+                        </div>
+                        <p-divider></p-divider>
+
+                        <ng-container *ngFor="let paymentInfo of allPayments">
+                            <app-payment-card
+                                [paymentInfo]="paymentInfo"
+                            ></app-payment-card>
+                        </ng-container>
+                    </div>
+                </div>
+                <!-- secondary method -->
+                <!-- <ng-container
+                    *ngIf="
+                        secondaryPayments$ | async as secondaryPaymentMethods
+                    "
+                > 
+                if secondary payment doesn't exist, hide entire section 
+              <ng-container
+                        *ngIf="
+                            secondaryPaymentMethods &&
+                            secondaryPaymentMethods.length > 0
+                        "
+                    >
+                        <div class="section-container">
+                            <div class="payment-method-container">
+                                <div class="method-header">
+                                    <span class="h3">Secondary Method</span>
+                                    <span class="body-s">
+                                        Secondary method is the method set by
+                                        default for all your payments at
+                                        CruiseCode
+                                    </span>
+                                </div>
+                                <p-divider></p-divider>
+
+                                <ng-container
+                                    *ngFor="
+                                        let paymentInfo of secondaryPaymentMethods
+                                    "
+                                >
+                                    <app-payment-card
+                                        [paymentInfo]="paymentInfo"
+                                    ></app-payment-card>
+                                </ng-container>
+                            </div>
+                        </div>
+                    </ng-container>
+                </ng-container>  -->
+
+                <!-- preferred payment method -->
+                <!-- <ng-container *ngIf="allPayments.length > 1">
+                    <div class="section-container">
+                        <div class="method-header">
+                            <span class="h3">Preferred Payment Method</span>
+                        </div>
+                        <p-dropdown
+                            styleClass="payment-options"
+                            [options]="allPayments"
+                            [(ngModel)]="selectedPaymentOption"
+                            (onChange)="setSelectedPaymentOption($event)"
+                            appendTo="body"
+                            optionLabel="cardNumber"
+                        >
+                            <ng-template pTemplate="selectedItem">
+                                <div
+                                    class="dropdown-cc-options"
+                                    *ngIf="selectedPaymentOption"
+                                >
+                                    <app-cc-identification
+                                        [cardType]="
+                                            selectedPaymentOption.cardType.toLowerCase()
+                                        "
+                                    ></app-cc-identification>
+                                    <div>
+                                        xxxx-{{
+                                            selectedPaymentOption.cardNumber
+                                                | slice : -1
+                                        }}
+                                    </div>
+                                </div>
+                            </ng-template>
+                            <ng-template let-paymentInfo pTemplate="item">
+                                <div class="dropdown-cc-options">
+                                    <app-cc-identification
+                                        [cardType]="
+                                            paymentInfo.cardType.toLowerCase()
+                                        "
+                                    ></app-cc-identification>
+                                    <div>
+                                        xxxx-{{
+                                            paymentInfo.cardNumber | slice : -4
+                                        }}
+                                    </div>
+                                </div>
+                            </ng-template>
+                        </p-dropdown>
+                    </div>
+                </ng-container> -->
+            </ng-container>
+        </ng-container>
+    </div>
+</div>

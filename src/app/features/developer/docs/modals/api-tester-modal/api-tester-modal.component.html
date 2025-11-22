@@ -1,0 +1,153 @@
+<ng-container
+    *ngIf="{ isOpen: isOpen$ | async, isLoading: isLoading$ | async } as data"
+>
+    <ng-container *ngIf="context$ | async as apiConfig">
+        <p-dialog
+            [(visible)]="data.isOpen"
+            (onHide)="close()"
+            [modal]="true"
+            [draggable]="false"
+            [resizable]="false"
+            [style]="{ width: '60vw', height: 'auto' }"
+            [breakpoints]="{ '768px': '90vw' }"
+            appendTo="body"
+        >
+            <ng-template pTemplate="header">
+                <div class="header-container">
+                    <h2>{{ apiConfig.url }}</h2>
+                    <div
+                        [class]="
+                            'tag tag-' + (apiConfig.httpMethod | lowercase)
+                        "
+                    >
+                        {{ apiConfig.httpMethod }}
+                    </div>
+                </div>
+            </ng-template>
+
+            <div class="api-config-container">
+                <form [formGroup]="apiForm" (ngSubmit)="submit()">
+                    <div class="input-container">
+                        <label
+                            for="apiKey"
+                            class="form-control-label"
+                            pTooltip="An API Key is required to authenticate all API calls made to CruiseCode Connect APIs. Read the 'Getting Started' guide to learn more about API Keys."
+                            tooltipPosition="right"
+                            >Api Key
+                            <i class="pi pi-question-circle"></i>
+                        </label>
+                        <input
+                            formControlName="apiKey"
+                            id="apiKey"
+                            name="apiKey"
+                            type="text"
+                            autocomplete="off"
+                            placeholder="CCAX:12DAS..."
+                            pInputText
+                        />
+                        <ng-container
+                            *ngIf="(apiForm.controls.apiKey.dirty || apiForm.controls.apiKey.touched) && apiForm.invalid && apiForm.controls.apiKey.errors?.['required']
+                        "
+                        >
+                            <span class="error-text">API Key is required</span>
+                        </ng-container>
+                    </div>
+
+                    <ng-container *ngIf="apiConfig.request">
+                        <div class="input-container">
+                            <label for="request" class="form-control-label"
+                                >Request Payload</label
+                            >
+                            <textarea
+                                pInputTextarea
+                                formControlName="request"
+                                id="request"
+                                name="request"
+                            ></textarea>
+                            <ng-container
+                                *ngIf="
+                                    apiForm.controls.request.errors?.['parseError']
+                                "
+                            >
+                                <span class="error-text"
+                                    >Error processing request object</span
+                                >
+                            </ng-container>
+                        </div>
+                    </ng-container>
+
+                    <p-divider></p-divider>
+                    <div class="response-section-container">
+                        <span class="section-header">Response</span>
+
+                        <!-- Idle/Loading -->
+                        <ng-container *ngIf="!(apiResponse || apiError)">
+                            <div class="response-content-container">
+                                <ng-container *ngIf="data.isLoading; else idle">
+                                    <div class="spinner-container">
+                                        <p-progressSpinner></p-progressSpinner>
+                                    </div>
+                                </ng-container>
+                                <ng-template #idle>
+                                    <span class="text-prompt body-m"
+                                        >Click on "Execute" to test the API
+                                    </span>
+                                </ng-template>
+                            </div>
+                        </ng-container>
+
+                        <!-- API Success -->
+                        <ng-container *ngIf="apiResponse">
+                            <div class="response-content-container">
+                                <span class="http-status"
+                                    >HTTP Status Code:
+                                    <span class="success-text font-medium"
+                                        >{{ apiResponse.statusCode }}
+                                    </span>
+                                </span>
+                                <div class="payload-container">
+                                    <pre>{{ apiResponse.body | json }}</pre>
+                                </div>
+                            </div>
+                        </ng-container>
+
+                        <!-- API Error -->
+                        <ng-container *ngIf="apiError">
+                            <div class="response-content-container">
+                                <span class="http-status"
+                                    >HTTP Status Code:
+                                    <span class="error-text font-medium"
+                                        >{{ apiError.statusCode }}
+                                    </span>
+                                </span>
+                                <div class="payload-container">
+                                    <pre>{{ apiError.body | json }}</pre>
+                                </div>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <p-divider></p-divider>
+                    <div class="action-row">
+                        <button
+                            pButton
+                            class="btn-primary-inverse body"
+                            (click)="close()"
+                        >
+                            Close
+                        </button>
+                        <button
+                            pButton
+                            class="btn-primary body"
+                            type="submit"
+                            [disabled]="data.isLoading || apiForm.errors"
+                        >
+                            Execute
+                            <i class="pi pi-send"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </p-dialog>
+    </ng-container>
+</ng-container>

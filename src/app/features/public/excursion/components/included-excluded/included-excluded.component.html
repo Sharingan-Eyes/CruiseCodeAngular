@@ -1,0 +1,34 @@
+<ng-container *ngIf="details">
+    <ng-container *ngIf="details.whatsIncluded || details.whatsNotIncluded">
+        <div class="section-container">
+            <div class="section-header-container">
+                <img
+                    src="/assets/icons/ic_excursion_included.svg"
+                    alt="Map icon"
+                />
+                <h4>What's included</h4>
+            </div>
+
+            <div class="included-excluded-container">
+                <ng-container *ngIf="details.whatsIncluded">
+                    <div class="included-container">
+                        <img
+                            src="/assets/icons/ic_check.svg"
+                            alt="Check icon"
+                        />
+                        <span class="body">{{ details.whatsIncluded }}</span>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="details.whatsNotIncluded">
+                    <div class="excluded-container">
+                        <img
+                            src="/assets/icons/ic_cross.svg"
+                            alt="Cross icon"
+                        />
+                        <span class="body">{{ details.whatsNotIncluded }}</span>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </ng-container>
+</ng-container>

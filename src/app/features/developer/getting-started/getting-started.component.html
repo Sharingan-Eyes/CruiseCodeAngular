@@ -1,0 +1,47 @@
+<ng-container *ngIf="markdownUrls$ | async as markdownUrls">
+    <div>
+        <markdown [src]="markdownUrls.intro"> </markdown>
+
+        <markdown [src]="markdownUrls.apiKey"> </markdown>
+        <ng-container
+            *ngIf="{
+                user: user$ | async,
+                isLoading: isLoading$ | async
+            } as config"
+        >
+            <div class="api-key-container">
+                <ng-container *ngIf="config.user">
+                    <button
+                        pButton
+                        class="btn btn-primary"
+                        (click)="requestTestApiKey()"
+                        [disabled]="!config.user"
+                    >
+                        Request Test API Key
+                    </button>
+
+                    <button
+                        pButton
+                        class="btn btn-primary"
+                        (click)="requestProdApiKey()"
+                        [disabled]="!config.user"
+                    >
+                        Request Production API Key
+                    </button>
+                </ng-container>
+
+                <ng-container *ngIf="!config.isLoading && !config.user">
+                    <!-- dummy button to display to unauthorized users -->
+                    <button pButton class="btn-primary" [disabled]="true">
+                        Request API Key
+                    </button>
+                    <span class="body-m prompt"
+                        >You need to be logged-in to request an API Key.</span
+                    >
+                </ng-container>
+            </div>
+        </ng-container>
+
+        <markdown [src]="markdownUrls.environmentSetup"></markdown>
+    </div>
+</ng-container>

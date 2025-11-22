@@ -1,0 +1,162 @@
+<ng-container *ngIf="statementDetails$ | async as statementDetails">
+    <div class="container">
+        <div class="header-container">
+            <h1 (click)="back()">Statements</h1>
+            <i class="pi pi-angle-right" style="font-size: 2rem"></i>
+            <h1 class="current">View Statement</h1>
+        </div>
+
+        <ng-container *ngIf="statementPeriod">
+            <div class="statement-period-container">
+                <svg
+                    width="22"
+                    height="18"
+                    viewBox="0 0 22 18"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <path
+                        d="M20.5 7.68361e-05H17.8333V2.00008C17.8333 2.19268 17.7954 2.3834 17.7217 2.56135C17.648 2.73929 17.5399 2.90097 17.4038 3.03717C17.2676 3.17336 17.1059 3.28139 16.9279 3.3551C16.75 3.42881 16.5593 3.46674 16.3667 3.46674C16.1741 3.46674 15.9833 3.42881 15.8054 3.3551C15.6275 3.28139 15.4658 3.17336 15.3296 3.03717C15.1934 2.90097 15.0854 2.73929 15.0116 2.56135C14.9379 2.3834 14.9 2.19268 14.9 2.00008V7.68361e-05H7.13333V2.00008C7.13333 2.38906 6.97881 2.76211 6.70376 3.03717C6.4287 3.31222 6.05565 3.46674 5.66667 3.46674C5.27768 3.46674 4.90463 3.31222 4.62958 3.03717C4.35452 2.76211 4.2 2.38906 4.2 2.00008V7.68361e-05H1.53333C1.37468 -0.00172859 1.21728 0.0282993 1.07043 0.0883849C0.92359 0.14847 0.790287 0.237393 0.678407 0.349894C0.566528 0.462395 0.478345 0.596189 0.419074 0.743364C0.359803 0.890539 0.330647 1.0481 0.333332 1.20674V16.1267C0.330683 16.2826 0.358761 16.4374 0.415962 16.5824C0.473163 16.7274 0.558367 16.8597 0.666706 16.9718C0.775045 17.0838 0.904398 17.1734 1.04738 17.2355C1.19035 17.2975 1.34416 17.3308 1.5 17.3334H20.5C20.6558 17.3308 20.8096 17.2975 20.9526 17.2355C21.0956 17.1734 21.225 17.0838 21.3333 16.9718C21.4416 16.8597 21.5268 16.7274 21.584 16.5824C21.6412 16.4374 21.6693 16.2826 21.6667 16.1267V1.20674C21.6693 1.0509 21.6412 0.896066 21.584 0.751078C21.5268 0.60609 21.4416 0.473791 21.3333 0.361737C21.225 0.249683 21.0956 0.16007 20.9526 0.0980154C20.8096 0.035961 20.6558 0.00268124 20.5 7.68361e-05ZM5.66667 13.3334H4.33333V12.0001H5.66667V13.3334ZM5.66667 10.0001H4.33333V8.66674H5.66667V10.0001ZM5.66667 6.66674H4.33333V5.33341H5.66667V6.66674ZM9.66667 13.3334H8.33333V12.0001H9.66667V13.3334ZM9.66667 10.0001H8.33333V8.66674H9.66667V10.0001ZM9.66667 6.66674H8.33333V5.33341H9.66667V6.66674ZM13.6667 13.3334H12.3333V12.0001H13.6667V13.3334ZM13.6667 10.0001H12.3333V8.66674H13.6667V10.0001ZM13.6667 6.66674H12.3333V5.33341H13.6667V6.66674ZM17.6667 13.3334H16.3333V12.0001H17.6667V13.3334ZM17.6667 10.0001H16.3333V8.66674H17.6667V10.0001ZM17.6667 6.66674H16.3333V5.33341H17.6667V6.66674Z"
+                        fill="#053654"
+                    />
+                </svg>
+                <span class="h5"
+                    >Statement of {{ statementPeriod.month }},
+                    {{ statementPeriod.year }}</span
+                >
+            </div>
+        </ng-container>
+
+        <div class="statements-table-container">
+            <p-table
+                #dt1
+                [value]="statementDetails.statements"
+                dataKey="bookingID"
+                [first]="first"
+                [rows]="rows"
+                styleClass="p-datatable-customers p-datatable-gridlines"
+                [paginator]="true"
+                [showPageLinks]="false"
+                [showFirstLastIcon]="false"
+                (sortFunction)="customSort($event)"
+                [customSort]="true"
+            >
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="bookingDateString">
+                            Date<p-sortIcon
+                                field="bookingDateString"
+                            ></p-sortIcon>
+                        </th>
+                        <th>Booking Number</th>
+                        <th>ID Number</th>
+                        <th>Tour</th>
+                        <th pSortableColumn="firstName">
+                            Name<p-sortIcon field="firstName"></p-sortIcon>
+                        </th>
+                        <th>Payment Type</th>
+                        <th>Invoice Total</th>
+                        <th pSortableColumn="totalEarnedCommission">
+                            Comission<p-sortIcon field="totalEarnedCommission">
+                            </p-sortIcon>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-booking>
+                    <tr
+                        [ngClass]="{
+                            'cancelled-row':
+                                !booking.isActive && !booking.isCancelled
+                        }"
+                        (click)="viewStatement(booking.reservationBookingId)"
+                        class="cursor-pointer"
+                    >
+                        <td>
+                            {{
+                                booking.bookingDateString | date : 'MM/dd/yyyy'
+                            }}
+                        </td>
+                        <td>
+                            {{ booking.bookingNumber }}
+                        </td>
+                        <td>
+                            {{ booking.bookingNumber }}
+                        </td>
+                        <td>{{ booking.tourName }}</td>
+                        <td>
+                            {{ booking.firstName }}&nbsp;{{ booking.lastName }}
+                        </td>
+                        <td>
+                            <ng-container
+                                *ngIf="
+                                    booking.paymentType === 'InvoiceLater';
+                                    else creditCard
+                                "
+                            >
+                                <div class="payment-container">
+                                    Invoice Later
+                                </div>
+                            </ng-container>
+                            <ng-template #creditCard>
+                                <div class="payment-container">
+                                    <app-cc-identification
+                                        [cardType]="
+                                            booking.paymentType.toLowerCase()
+                                        "
+                                    ></app-cc-identification>
+                                    Credit Card
+                                </div>
+                            </ng-template>
+                        </td>
+                        <td>
+                            {{ booking.totalSalesAmount | currency }}
+                        </td>
+                        <td>
+                            {{ booking.totalEarnedCommission | currency }}
+                        </td>
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr>
+                        <td colspan="7">No records found.</td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+    <div class="summary-container">
+        <div class="table-paginator-container">
+            <span class="body">{{ pageIndicator }}</span>
+            <p-paginator
+                [first]="first"
+                [rows]="rows"
+                [totalRecords]="
+                    statementDetails.statements
+                        ? statementDetails.statements.length
+                        : 0
+                "
+                (onPageChange)="onPageChange($event)"
+                [showPageLinks]="false"
+            ></p-paginator>
+        </div>
+        <div class="entry-container">
+            <span class="body fieldname">Total Sales</span>
+            <span class="body">{{
+                statementDetails.totalSalesAmount | currency
+            }}</span>
+        </div>
+        <div class="entry-container">
+            <span class="body fieldname">Earned Commissions</span>
+            <span class="body">{{
+                statementDetails.totalEarnedCommission | currency
+            }}</span>
+        </div>
+        <div class="entry-container total-container">
+            <span class="body fieldname">Total</span>
+            <span class="body">{{
+                statementDetails.totalSalesAmount +
+                    statementDetails.totalEarnedCommission | currency
+            }}</span>
+        </div>
+    </div>
+</ng-container>

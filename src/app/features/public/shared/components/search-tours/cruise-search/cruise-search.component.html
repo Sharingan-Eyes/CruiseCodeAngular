@@ -1,0 +1,99 @@
+<ng-container *ngIf="{ isLoading: isLoading$ | async } as config">
+    <div class="search-container">
+        <!-- search mode toggle -->
+        <div class="searchmode-container">
+            <span> Not on a Cruise? </span>
+            <p-button styleClass="p-button-sm" (click)="switchToPortSearch()">
+                <img src="/assets/icons/ic_search_refresh.svg" alt="refresh" />
+                Search by Port
+            </p-button>
+        </div>
+
+        <!-- cruise search form -->
+        <form [formGroup]="cruiseFormGroup">
+            <!-- cruise line -->
+            <div class="input-container">
+                <ng-container *ngIf="cruiseLines$ | async as cruiseLineOptions">
+                    <div class="dropdown-container">
+                        <p-dropdown
+                            formControlName="cruiseLine"
+                            [options]="
+                                cruiseLineOptions.length > 0
+                                    ? cruiseLineOptions
+                                    : []
+                            "
+                            placeholder="Select Cruise Line"
+                            optionLabel="shipCompanyName"
+                            optionValue="shipCompanyName"
+                            [autoDisplayFirst]="false"
+                            [dropdownIcon]="
+                                config.isLoading?.cruiseLines
+                                    ? 'pi pi-spinner pi-spin'
+                                    : 'pi pi-chevron-down'
+                            "
+                        >
+                        </p-dropdown>
+                    </div>
+                    <img
+                        src="/assets/icons/ic_search_boat.svg"
+                        alt="Cruise Ship"
+                    />
+                </ng-container>
+            </div>
+
+            <!-- cruise ship -->
+            <div class="input-container">
+                <ng-container *ngIf="cruiseShips$ | async as shipOptions">
+                    <div class="dropdown-container">
+                        <p-dropdown
+                            formControlName="ship"
+                            [options]="
+                                shipOptions.length > 0 ? shipOptions : []
+                            "
+                            optionLabel="shipName"
+                            optionValue="shipName"
+                            placeholder="Select Cruise Ship"
+                            [autoDisplayFirst]="false"
+                            [dropdownIcon]="
+                                config.isLoading?.ships
+                                    ? 'pi pi-spinner pi-spin'
+                                    : 'pi pi-chevron-down'
+                            "
+                        >
+                        </p-dropdown>
+                    </div>
+                    <img
+                        src="/assets/icons/ic_search_wheel.svg"
+                        alt="Wheel for ship"
+                    />
+                </ng-container>
+            </div>
+
+            <!-- dates -->
+            <div class="input-container">
+                <ng-container *ngIf="cruiseDates$ | async as dates">
+                    <div class="dropdown-container">
+                        <p-dropdown
+                            formControlName="date"
+                            [options]="dates.length > 0 ? dates : []"
+                            optionLabel="cruiseStartsInString"
+                            optionValue="cruiseStartsInString"
+                            placeholder="Select Cruise Dates"
+                            [autoDisplayFirst]="false"
+                            [dropdownIcon]="
+                                config.isLoading?.date
+                                    ? 'pi pi-spinner pi-spin'
+                                    : 'pi pi-chevron-down'
+                            "
+                        >
+                        </p-dropdown>
+                    </div>
+                    <img
+                        src="/assets/icons/ic_search_calendar.svg"
+                        alt="Calendar"
+                    />
+                </ng-container>
+            </div>
+        </form>
+    </div>
+</ng-container>

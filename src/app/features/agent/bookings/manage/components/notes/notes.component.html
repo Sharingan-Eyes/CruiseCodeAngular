@@ -1,0 +1,20 @@
+<div class="notes-container">
+    <h2>Notes</h2>
+    <textarea
+        id="requests"
+        name="requests"
+        pInputTextarea
+        [ngModel]="bookingNotes$ | async"
+        (ngModelChange)="onModelChange($event)"
+    ></textarea>
+    <ng-container *ngIf="noShowComment$ | async">
+        <h2>Participation Notes</h2>
+        <textarea
+            id="participationNotes"
+            name="participationNotes"
+            pInputTextarea
+            [ngModel]="noShowComment$ | async"
+            (ngModelChange)="onModelChange($event)"
+        ></textarea>
+    </ng-container>
+</div>

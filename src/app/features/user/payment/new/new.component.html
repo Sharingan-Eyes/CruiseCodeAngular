@@ -1,0 +1,105 @@
+<div class="container">
+    <div class="header-outer-container">
+        <div class="card">
+            <div class="header-container">
+                <h1 class="current">Add New Payment Methods</h1>
+                <button
+                    pButton
+                    class="btn-primary-inverse"
+                    [routerLink]="['..']"
+                >
+                    Cancel
+                </button>
+            </div>
+            <form [formGroup]="newCardInfo" (ngSubmit)="save()">
+                <div class="input-container">
+                    <div class="info-wrapper full-width">
+                        <label for="cardHolderName" class="form-control-label"
+                            >Card Holder Name</label
+                        >
+                        <input
+                            formControlName="cardHolderName"
+                            id="cardHolderName"
+                            name="cardHolderName"
+                            type="text"
+                            class="form-control form-control-custom"
+                            autocomplete="off"
+                            pInputText
+                        />
+                    </div>
+                    <div class="info-wrapper full-width">
+                        <label for="cardNumber" class="form-control-label"
+                            >Card Number</label
+                        >
+                        <span class="card-wrapper">
+                            <p-inputMask
+                                [mask]="masks.cardNumber.mask"
+                                [unmask]="true"
+                                [autoClear]="false"
+                                formControlName="cardNumber"
+                                id="cardNumber"
+                                name="cardNumber"
+                                type="text"
+                                class="form-control form-control-custom"
+                                autocomplete="off"
+                            ></p-inputMask>
+                            <ng-container *ngIf="cardType">
+                                <app-cc-identification
+                                    class="card-type-icon"
+                                    [cardType]="cardType"
+                                ></app-cc-identification>
+                            </ng-container>
+                        </span>
+                    </div>
+                    <div class="info-wrapper">
+                        <label for="expDateMonth">Expiration Date</label>
+                        <div class="expiration-date-container">
+                            <input
+                                formControlName="expDateMonth"
+                                id="expDateMonth"
+                                name="expDateMonth"
+                                type="number"
+                                min="1"
+                                max="12"
+                                class="date-input"
+                                autocomplete="off"
+                                pInputText
+                            />
+                            /
+                            <input
+                                formControlName="expDateYear"
+                                id="expDateYear"
+                                name="expDateYear"
+                                type="number"
+                                class="date-input"
+                                autocomplete="off"
+                                pInputText
+                            />
+                        </div>
+                    </div>
+                    <div class="info-wrapper">
+                        <label for="cardCode" class="form-control-label"
+                            >Card Code</label
+                        >
+                        <input
+                            formControlName="cardCode"
+                            id="cardCode"
+                            name="cardCode"
+                            type="text"
+                            class="form-control form-control-custom"
+                            autocomplete="off"
+                            pInputText
+                        />
+                    </div>
+                </div>
+                <div class="btn-container">
+                    <button pButton class="btn-primary" type="submit">
+                        Save
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- TODO: the designs is missing a save button, but let's add that  -->

@@ -1,0 +1,102 @@
+.container {
+    width: 100%;
+    padding: 0;
+    h2,
+    h3,
+    h4 {
+        margin: 0;
+    }
+    button {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-2xs);
+    }
+    .header-inner-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-sm);
+    }
+    .row-action-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-xs);
+    }
+
+    .action-buttons-container {
+        display: flex;
+        flex-direction: row;
+        gap: var(--spacing-xs);
+    }
+}
+
+::ng-deep .featuregroup-tabview {
+    margin-top: var(--spacing-sm);
+    .p-tabview-nav {
+        background-color: transparent;
+    }
+    .p-tabview-panels {
+        background-color: transparent;
+        padding: 0;
+    }
+    .p-tabview-nav li .p-tabview-nav-link {
+        background-color: transparent !important;
+        padding: var(--spacing-xs) var(--spacing-sm);
+        .p-tabview-title {
+            font-weight: var(--font-weight-medium);
+        }
+    }
+    .p-tabview-nav li.p-highlight .p-tabview-nav-link {
+        background-color: transparent;
+        color: var(--color-blue-400);
+        border-color: var(--color-blue-400);
+    }
+}
+
+::ng-deep .features-accordion {
+    margin-top: var(--spacing-sm);
+    .p-accordion-tab {
+        border-bottom: 1px solid var(--color-gray-200);
+    }
+    .p-accordion-header .p-accordion-header-link {
+        background-color: transparent !important;
+        padding: var(--spacing-xs) 0;
+        box-shadow: none !important;
+        border: none;
+    }
+    .p-accordion-content {
+        border: none;
+        background-color: transparent !important;
+    }
+    .category-container {
+        width: 100%;
+        .category-header-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+    .page-container {
+        display: flex;
+        flex-direction: column;
+        padding-left: var(--spacing-md);
+        margin-bottom: var(--spacing-xs);
+        gap: var(--spacing-sm);
+        .page-header-container {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .feature-container {
+            padding-left: var(--spacing-md);
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+        }
+    }
+}

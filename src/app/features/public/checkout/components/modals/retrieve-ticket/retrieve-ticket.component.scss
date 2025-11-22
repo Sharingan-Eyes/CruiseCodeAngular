@@ -1,0 +1,61 @@
+::ng-deep .password-dialog > .p-dialog-content {
+    border-top: 8px solid var(--color-blue-300);
+    // match bottom radiuses
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+::ng-deep .password-dialog > .p-dialog-header {
+    display: none;
+}
+
+.valid {
+    color: var(--color-success);
+}
+
+.password-container {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--spacing-sm);
+
+    .password-requirements-container {
+        display: flex;
+        flex-direction: column;
+        padding: var(--spacing-sm) 0;
+        span {
+            font-size: var(--font-size-body-m);
+        }
+        ul {
+            margin: 0;
+            padding: 0 var(--spacing-sm);
+            li {
+                font-size: var(--font-size-body-m);
+            }
+        }
+    }
+
+    .button-row {
+        display: flex;
+        width: 100%;
+        gap: var(--gap-sm);
+        button {
+            width: fit-content;
+        }
+    }
+
+    button {
+        width: fit-content;
+    }
+}
+
+::ng-deep .password-input {
+    margin: var(--spacing-2xs) 0;
+}
+
+::ng-deep .p-password {
+    width: 100%;
+
+    input {
+        width: 100%;
+    }
+}

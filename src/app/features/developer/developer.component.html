@@ -1,0 +1,94 @@
+<div class="page-container">
+    <div class="navbar-container">
+        <app-navbar
+            [displayMenuButton]="true"
+            [displayCartButton]="false"
+            (menuButtonClick)="openMobileDrawer()"
+        ></app-navbar>
+    </div>
+
+    <div class="drawer-container drawer-expanded">
+        <ng-container *ngTemplateOutlet="navLinks"></ng-container>
+    </div>
+
+    <div class="main-content drawer-expanded">
+        <div class="main-content-outer-container">
+            <div class="main-content-inner-container">
+                <router-outlet></router-outlet>
+            </div>
+        </div>
+    </div>
+</div>
+
+<p-sidebar
+    [(visible)]="mobileDrawerIsOpen"
+    position="left"
+    styleClass="developer-drawer"
+>
+    <ng-container *ngTemplateOutlet="navLinks"></ng-container>
+</p-sidebar>
+
+<ng-template #navLinks>
+    <div class="dropdown-container">
+        <p-dropdown
+            appendTo="body"
+            optionLabel="label"
+            optionValue="value"
+            placeholder="Select an API version"
+            [options]="availableVersions || []"
+            [(ngModel)]="selectedApiVersion"
+            (ngModelChange)="onSelectedVersionChange()"
+        ></p-dropdown>
+    </div>
+    <ng-container *ngIf="navOptions$ | async as navOptions">
+        <ng-container *ngFor="let option of navOptions">
+            <!-- autoclose drawer on link clicks -->
+            <div (click)="mobileDrawerIsOpen = false">
+                <a
+                    class="nav-options"
+                    routerLinkActive="active"
+                    #rla="routerLinkActive"
+                    [routerLink]="option.path"
+                >
+                    <span>{{ option.displayName }}</span>
+                </a>
+                <ng-container *ngIf="option.subNavs">
+                    <ng-container *ngFor="let subNav of option.subNavs">
+                        <div>
+                            <a
+                                class="nav-options subnav"
+                                routerLinkActive="active"
+                                #rlap="routerLinkActive"
+                                [routerLink]="subNav.path"
+                            >
+                                <div
+                                    class="indicator"
+                                    [class.active]="rlap.isActive"
+                                ></div>
+                                <span>{{ subNav.displayName }}</span>
+                            </a>
+                            <ng-container *ngIf="subNav.subPaths">
+                                <div class="subpath-container">
+                                    <ng-container
+                                        *ngFor="let subPath of subNav.subPaths"
+                                    >
+                                        <a
+                                            class="nav-options subpath"
+                                            [routerLink]="subNav.path"
+                                            [fragment]="subPath"
+                                        >
+                                            <span>{{ subPath | apiPath }}</span>
+                                        </a>
+                                    </ng-container>
+                                </div>
+                            </ng-container>
+                        </div>
+                    </ng-container>
+                </ng-container>
+            </div>
+        </ng-container>
+    </ng-container>
+</ng-template>
+
+<!-- modals -->
+<app-request-apikey-modal></app-request-apikey-modal>

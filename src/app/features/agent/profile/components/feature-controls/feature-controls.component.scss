@@ -1,0 +1,22 @@
+.feature-controls-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xl) 0;
+    .feature-flags-container {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+        .feature-flag-container {
+            display: flex;
+            flex-direction: row;
+            gap: var(--spacing-xs);
+            justify-content: space-between;
+            .text-container {
+                display: flex;
+                flex-direction: column;
+                gap: var(--spacing-2xs);
+            }
+        }
+    }
+}

@@ -1,0 +1,26 @@
+.timeline-container {
+    align-self: flex-start;
+}
+.content-outer-container {
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing-xs);
+    align-items: flex-start;
+    margin-left: var(--spacing-xs);
+    img {
+        height: 1.2rem;
+        width: 1.2rem;
+        object-fit: contain;
+        margin-top: 0.2rem;
+    }
+    .content-inner-container {
+        display: flex;
+        flex-direction: column;
+    }
+}
+.marker {
+    height: 1.6rem;
+    width: 1.6rem;
+    border-radius: 50%;
+    background-color: var(--color-gray-600);
+}

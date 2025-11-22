@@ -1,0 +1,38 @@
+<div class="container">
+    <h1>Feature Controls</h1>
+
+    <p>Enable and disable CruiseCode features globally or per role.</p>
+    <div class="content-container">
+        <div class="roles-container">
+            <a
+                class="nav-options"
+                routerLinkActive="active"
+                #rla="routerLinkActive"
+                [routerLink]="'.'"
+                [routerLinkActiveOptions]="{ exact: true }"
+            >
+                Global</a
+            >
+            <!-- <ng-container *ngIf="roles$ | async as roles">
+                <ng-container *ngFor="let role of roles">
+                    <a
+                        class="nav-options"
+                        routerLinkActive="active"
+                        [routerLinkActiveOptions]="{ exact: true }"
+                        #rla="routerLinkActive"
+                        [routerLink]="'./' + role.id"
+                    >
+                        {{ role.name | titlecase }}</a
+                    >
+                </ng-container>
+            </ng-container> -->
+        </div>
+        <div class="route-container">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+
+<app-add-new-feature-modal></app-add-new-feature-modal>
+<app-add-new-page-modal></app-add-new-page-modal>
+<app-add-new-page-feature-modal></app-add-new-page-feature-modal>

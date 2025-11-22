@@ -1,0 +1,26 @@
+<ng-container *ngIf="images && images.length > 0">
+    <div class="carousel-container">
+        <p-galleria
+            [value]="images"
+            [numVisible]="5"
+            [circular]="true"
+            [showItemNavigators]="true"
+            [showThumbnails]="false"
+            [showIndicators]="true"
+            [showItemNavigatorsOnHover]="true"
+            [autoPlay]="true"
+            [transitionInterval]="5000"
+            [showIndicatorsOnItem]="true"
+        >
+            <ng-template pTemplate="item" let-item>
+                <ng-container *ngIf="item.imagePath">
+                    <img
+                        [src]="item.imagePath"
+                        alt="Slideshow image"
+                        priority
+                    />
+                </ng-container>
+            </ng-template>
+        </p-galleria>
+    </div>
+</ng-container>

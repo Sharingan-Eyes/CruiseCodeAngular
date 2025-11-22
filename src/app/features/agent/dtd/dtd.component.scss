@@ -1,0 +1,6 @@
+.container {
+    display: flex;
+    flex: content;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+}

@@ -1,0 +1,131 @@
+.header-text-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.contact-header-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-primary,
+.btn-primary-inverse {
+    padding: var(--spacing-xs) var(--spacing-base);
+}
+
+.input-container {
+    gap: var(--spacing-base);
+    flex-direction: row;
+    flex-wrap: wrap;
+    display: flex;
+    width: 100%;
+    .info-wrapper {
+        flex-grow: 1;
+        flex-shrink: 1;
+        width: 48%;
+
+        .date-input {
+            width: 47%;
+        }
+    }
+
+    .code-wrapper {
+        width: 40%;
+    }
+
+    .col-100 {
+        width: 100%;
+    }
+}
+
+.log-in {
+    margin-left: var(--spacing-xs);
+}
+
+.country-spacing {
+    margin-top: var(--spacing-base);
+}
+
+label,
+.form-control-label,
+.p-inputtext {
+    font-family: var(--font-sans-serif);
+    font-weight: var(--font-weight-normal);
+    font-size: var(--font-size-body-m);
+    line-height: var(--line-height-body-m);
+}
+
+label {
+    margin-bottom: var(--spacing-xs);
+}
+
+.accordion-header {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.payment-container {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+}
+
+.shipping-btn-wrapper {
+    margin-top: var(--spacing-base);
+}
+
+.gap-sm {
+    gap: var(--gap-sm);
+}
+
+::ng-deep
+    .p-accordion
+    .p-accordion-header:not(.p-disabled).p-highlight
+    .p-accordion-header-link {
+    background: var(--color-white);
+    border-bottom: none;
+}
+
+::ng-deep .p-accordion .p-accordion-content {
+    padding: 0 var(--spacing-xl) var(--spacing-2xl);
+}
+
+::ng-deep
+    .p-accordion
+    .p-accordion-header
+    .p-accordion-header-link
+    .p-accordion-toggle-icon {
+    margin-right: 0;
+}
+
+::ng-deep .p-accordion-header:hover {
+    background-color: var(--color-white) !important;
+}
+
+::ng-deep
+    .p-accordion
+    .p-accordion-header:not(.p-disabled)
+    .p-accordion-header-link:focus {
+    box-shadow: none;
+}
+
+::ng-deep .p-dialog .p-dialog-header {
+    padding-bottom: 0;
+}
+
+@media (max-width: 1200px) {
+    .contact-header-container,
+    .payment-container {
+        flex-direction: column;
+        align-items: start;
+        gap: var(--spacing-base);
+    }
+}

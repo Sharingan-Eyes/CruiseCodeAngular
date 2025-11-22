@@ -1,0 +1,96 @@
+<ng-container
+    *ngIf="{
+        isOpen: isOpen$ | async,
+        status: status$ | async,
+        context: context$ | async
+    } as data"
+>
+    <p-dialog
+        [(visible)]="data.isOpen"
+        (onHide)="close()"
+        [modal]="true"
+        [style]="{ width: '60vw', height: 'auto' }"
+        [breakpoints]="{ '768px': '90vw' }"
+        [draggable]="false"
+        [resizable]="false"
+    >
+        <ng-container *ngIf="data.context">
+            <ng-template pTemplate="header">
+                <h2>
+                    Request
+                    {{ data.context.isTest ? 'Test' : 'Poduction' }}
+                    API Key
+                </h2>
+            </ng-template>
+            <form [formGroup]="requestApiKeyForm" (ngSubmit)="(requestApiKey)">
+                <div class="row-container">
+                    <div class="form-field-container">
+                        <label class="form-control-label" for="email"
+                            >Email</label
+                        >
+                        <input
+                            pInputText
+                            name="email"
+                            label="Email"
+                            formControlName="email"
+                        />
+                    </div>
+                    <div class="form-field-container">
+                        <label class="form-control-label" for="companyName"
+                            >Company</label
+                        >
+                        <input
+                            pInputText
+                            name="companyName"
+                            label="Company"
+                            formControlName="companyName"
+                        />
+                    </div>
+                </div>
+                <div class="form-field-container">
+                    <label class="form-control-label" for="website"
+                        >Website</label
+                    >
+                    <input
+                        pInputText
+                        name="website"
+                        label="Website"
+                        formControlName="website"
+                    />
+                </div>
+                <div class="action-buttons-container">
+                    <button
+                        pButton
+                        type="button"
+                        [disabled]="data.status === 'loading'"
+                        class="btn btn-primary-inverse"
+                        (click)="close()"
+                    >
+                        Close
+                    </button>
+                    <button
+                        pButton
+                        type="submit"
+                        [loading]="data.status === 'loading'"
+                        class="btn btn-primary"
+                        (click)="requestApiKey(data.context.isTest)"
+                    >
+                        Submit Request
+                    </button>
+                </div>
+                <ng-container *ngIf="data.status === 'success'">
+                    <span class="body-m font-medium success-text">
+                        API Key request submitted. You will get an email with
+                        further instructions once we've reviewed your request.
+                    </span>
+                </ng-container>
+                <ng-container *ngIf="data.status === 'error'">
+                    <span class="body-m font-medium error-text">
+                        Unable to requests API Key. Contact support for further
+                        assistance.
+                    </span>
+                </ng-container>
+            </form>
+        </ng-container>
+    </p-dialog>
+</ng-container>

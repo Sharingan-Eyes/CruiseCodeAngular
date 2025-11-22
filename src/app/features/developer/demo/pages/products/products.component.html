@@ -1,0 +1,74 @@
+<div class="products-container">
+    <ng-container
+        *ngIf="{
+            products: products$ | async,
+            supplier: supplier$ | async,
+            status: status$ | async
+        } as data"
+    >
+        <div class="products-header-container">
+            <h2>Available Products</h2>
+            <ng-container *ngIf="data.supplier">
+                <span class="text-body"
+                    >Displaying products for
+                    <span class="font-medium">{{
+                        data.supplier.name
+                    }}</span></span
+                >
+            </ng-container>
+        </div>
+        <ng-container [ngSwitch]="data.status">
+            <ng-container *ngSwitchCase="'loading'">
+                <p-progressSpinner></p-progressSpinner>
+            </ng-container>
+            <ng-container *ngSwitchCase="'error'">
+                <div>
+                    <span class="text-body">Error loading product data</span>
+                </div>
+            </ng-container>
+            <ng-container *ngSwitchCase="'idle'">
+                <div>
+                    <span class="text-body"
+                        >API Key is required to load product data</span
+                    >
+                </div>
+            </ng-container>
+            <ng-container *ngSwitchCase="'success'">
+                <div>
+                    <ng-container *ngFor="let product of data.products">
+                        <div class="product-container">
+                            <div class="product-header-container">
+                                <span
+                                    class="font-medium body-xl"
+                                    pTooltip="product.internalName"
+                                    tooltipPosition="right"
+                                    >{{ product.internalName }}</span
+                                >
+                                <button
+                                    pButton
+                                    class="btn btn-primary"
+                                    (click)="book(product)"
+                                >
+                                    Book
+                                </button>
+                            </div>
+                            <span
+                                class="font-medium body-m"
+                                pTooltip="product.referemce"
+                                tooltipPosition="right"
+                                >Reference Number: {{ product.reference }}</span
+                            >
+                            <span
+                                class="body-m"
+                                pTooltip="product.options.[0].internalName"
+                                tooltipPosition="right"
+                                >{{ product.options?.[0].internalName }}</span
+                            >
+                            <p-divider></p-divider>
+                        </div>
+                    </ng-container>
+                </div>
+            </ng-container>
+        </ng-container>
+    </ng-container>
+</div>

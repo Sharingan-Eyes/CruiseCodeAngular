@@ -1,0 +1,80 @@
+.card {
+    background: var(--color-white);
+    padding: var(--spacing-xl) var(--spacing-md) var(--spacing-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+        .input-container {
+            gap: var(--spacing-base);
+            flex-direction: row;
+            flex-wrap: wrap;
+            display: flex;
+            width: 100%;
+            .info-wrapper {
+                flex-grow: 1;
+                flex-shrink: 1;
+                width: 40%;
+                display: flex;
+                flex-direction: column;
+                gap: var(--spacing-2xs);
+                &.full-width {
+                    width: 100%;
+                }
+
+                .card-wrapper {
+                    position: relative;
+
+                    input {
+                        width: 100%;
+                    }
+
+                    .card-type-icon {
+                        position: absolute;
+                        top: 0;
+                        right: 0;
+                        padding: var(--gap-md);
+                    }
+                }
+                .expiration-date-container {
+                    display: flex;
+                    flex-direction: row;
+                    width: 100%;
+                    align-items: center;
+                    gap: var(--spacing-2xs);
+                }
+            }
+        }
+        .btn-book {
+            display: flex;
+            flex-direction: row;
+            gap: var(--spacing-2xs);
+            width: fit-content;
+        }
+    }
+}
+::ng-deep .date-input {
+    width: 40%;
+    min-width: 0;
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+::ng-deep .p-inputmask {
+    width: 100%;
+}
+@media (max-width: 768px) {
+    form {
+        .input-container {
+            .info-wrapper {
+                width: 100%;
+            }
+        }
+    }
+}
+.header-container {
+    display: flex;
+    justify-content: space-between;
+}

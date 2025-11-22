@@ -1,0 +1,66 @@
+.card {
+    width: 100%;
+}
+
+.top-3-wrapper {
+    display: flex;
+    width: 100%;
+    gap: var(--spacing-2xs) var(--gap-md);
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    .card {
+        width: calc(50% - var(--gap-xs));
+    }
+
+    h4,
+    p {
+        margin-top: 0;
+    }
+    .order-1 {
+        order: 1;
+    }
+    .order-2 {
+        order: 2;
+    }
+    .order-3 {
+        order: 3;
+    }
+    .order-4 {
+        order: 4;
+    }
+}
+
+.small-label {
+    color: var(--color-gray-500);
+}
+
+.top-3-col {
+    margin-left: var(--spacing-xs);
+}
+
+.small-label {
+    color: var(--color-gray-500);
+}
+
+.card-header-border {
+    border-bottom: var(--color-gray-400) solid 1px;
+    padding: var(--spacing-sm);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.booking-card-padding {
+    padding: var(--spacing-xs) var(--spacing-sm);
+}
+
+h4 {
+    margin-bottom: var(--spacing-2xs);
+}
+
+.secondary-card {
+    background-color: var(--color-gray-100);
+    margin-bottom: var(--spacing-xs);
+    height: auto;
+}

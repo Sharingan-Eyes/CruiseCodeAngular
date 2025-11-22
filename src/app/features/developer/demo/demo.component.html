@@ -1,0 +1,69 @@
+<div class="demo-container">
+    <ng-container *ngIf="{ status: status$ | async } as config">
+        <div class="demo-config">
+            <form [formGroup]="configForm" (ngSubmit)="submit()">
+                <div class="input-container">
+                    <label for="apiKey" class="form-control-label"
+                        >Api Key
+                        <i
+                            class="pi pi-question-circle"
+                            pTooltip="An API Key is required to authenticate all API calls made to CruiseCode Connect APIs. Read the 'Getting Started' guide to learn more about API Keys."
+                            tooltipPosition="right"
+                        ></i>
+                    </label>
+                    <input
+                        formControlName="apiKey"
+                        id="apiKey"
+                        name="apiKey"
+                        type="text"
+                        autocomplete="off"
+                        placeholder="CCAX:12DAS..."
+                        pInputText
+                    />
+                </div>
+
+                <button
+                    pButton
+                    class="btn btn-primary"
+                    type="submit"
+                    [loading]="config.status === 'loading'"
+                >
+                    Set API Key
+                </button>
+            </form>
+        </div>
+        <ng-container
+            *ngIf="(configForm.controls.apiKey.dirty || configForm.controls.apiKey.touched) && configForm.invalid && configForm.controls.apiKey.errors?.['required']
+"
+        >
+            <span class="error-text">API Key is required</span>
+        </ng-container>
+        <ng-container *ngIf="config.status === 'error' && errorMessage">
+            <span class="error-text">{{ errorMessage }}</span>
+        </ng-container>
+    </ng-container>
+    <ng-container *ngIf="supplier$ | async as supplier">
+        <div class="supplier-info-container">
+            <div class="supplier-contact-info">
+                <h4>Supplier Contact Information</h4>
+                <span
+                    pTooltip="supplier.contact.fullName"
+                    tooltipPosition="right"
+                    >Name: {{ supplier.contact.fullName }}</span
+                >
+                <span
+                    pTooltip="supplier.contact.emailAddress"
+                    tooltipPosition="right"
+                    >Email: {{ supplier.contact.emailAddress }}</span
+                >
+                <span
+                    pTooltip="supplier.contact.phoneNumber"
+                    tooltipPosition="right"
+                    >Phone Number: {{ supplier.contact.phoneNumber }}</span
+                >
+            </div>
+        </div>
+    </ng-container>
+    <p-divider></p-divider>
+    <router-outlet></router-outlet>
+</div>

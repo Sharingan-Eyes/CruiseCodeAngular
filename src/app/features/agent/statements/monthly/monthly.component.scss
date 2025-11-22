@@ -1,0 +1,80 @@
+.container {
+    .statement-period-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-2xs);
+    }
+}
+.summary-container {
+    position: sticky;
+    bottom: 0;
+    background-color: var(--color-gray-100);
+    padding: var(--spacing-2xs) var(--spacing-md);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--spacing-2xs);
+    .table-paginator-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        width: 100%;
+        border-bottom: 1px solid var(--color-gray-600);
+        span {
+            color: var(--color-gray-600);
+        }
+    }
+    .entry-container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 40%;
+        max-width: 420px;
+        gap: var(--spacing-2xs);
+        padding: 0 var(--spacing-xs);
+        span {
+            color: var(--color-gray-600);
+            &.fieldname {
+                font-weight: var(--font-weight-medium);
+            }
+        }
+        &.total-container {
+            background-color: var(--color-blue-500);
+            border-radius: var(--border-radius-base);
+            padding: var(--spacing-2xs) var(--spacing-xs);
+            span {
+                color: var(--color-white);
+            }
+        }
+    }
+}
+
+td {
+    .payment-container {
+        width: fit-content;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        color: var(--color-blue-500);
+        background: var(--color-blue-50);
+        padding: var(--spacing-3xs);
+        gap: var(--spacing-2xs);
+        border-radius: var(--border-radius-base);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .summary-container {
+        .entry-container {
+            width: 100%;
+            max-width: none;
+        }
+    }
+}
+
+.cancelled-row {
+    opacity: 0.5;
+}

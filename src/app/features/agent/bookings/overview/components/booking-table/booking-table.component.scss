@@ -1,0 +1,36 @@
+.table-container {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+tr {
+    font-size: var(--font-size-body-s);
+}
+
+::ng-deep .p-element .p-datatable-tbody {
+    .inactive-booking {
+        opacity: 0.5;
+    }
+}
+
+.link-manage {
+    color: var(--color-blue-500);
+    background-color: var(--color-blue-50);
+    border-radius: var(--border-radius-base);
+    border: none;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: calc(var(--spacing-2xs) / 2);
+    padding: var(--spacing-2xs);
+}
+
+@media (max-width: 1024px) {
+    .link-manage {
+        span {
+            display: none;
+        }
+    }
+}
